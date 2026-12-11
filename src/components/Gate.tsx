@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { checkPassword, isUnlocked, rememberUnlock } from '../lib/gate'
+import { checkPassword, gateNotice, isUnlocked, rememberUnlock } from '../lib/gate'
 import { asset } from '../lib/url'
 
 /** 인트로를 보여 줄지 — index.html 인라인 스크립트와 같은 조건 */
@@ -67,6 +67,8 @@ export function Gate({ children }: { children: ReactNode }) {
     }
   }
 
+  const notice = gateNotice()
+
   return (
     <main className={`gate${view.compact ? ' gate--compact' : ''}`} style={{ top: view.top, height: view.height }}>
       {/* 로고는 보이는 화면의 정중앙(가운데 줄), 입력은 그 아래 줄 */}
@@ -94,6 +96,7 @@ export function Gate({ children }: { children: ReactNode }) {
         <p id="gate-msg" className="gate__msg" role="status" aria-live="polite">
           {status === 'wrong' ? '비밀번호가 맞지 않습니다.' : ' '}
         </p>
+        {notice && <p className="gate__notice">{notice}</p>}
       </form>
     </main>
   )

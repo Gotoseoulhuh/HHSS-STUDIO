@@ -295,6 +295,7 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 .gate__btn:hover, .gate__btn:active { background: color-mix(in srgb, var(--brand) 22%, transparent); }
 .gate__btn:disabled { opacity: .5; }
 .gate__msg { min-height: 1.5em; font-size: var(--fs-caption); color: var(--text-dim); text-align: center; }
+.gate__notice { margin: 0; font-family: var(--font-ui); font-size: 1rem; line-height: 1.5; color: var(--text); text-align: center; letter-spacing: .02em; word-break: keep-all; }
 /* 키보드가 올라와 보이는 높이가 낮을 때: 로고를 줄이고 로고+입력을 함께 가운데로 */
 .gate--compact { grid-template-rows: 1fr auto auto 1fr; }
 .gate--compact .gate__logo { grid-row: 2; }

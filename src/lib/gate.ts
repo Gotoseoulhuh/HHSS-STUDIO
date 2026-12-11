@@ -13,6 +13,15 @@ export const GATE_HASH = '5e7586d83edf17c772c93e693ed882b796ee5dd24fa1f72c917553
 /** 통과 기록을 남기는 localStorage 키 (index.html 인라인 스크립트와 같은 값) */
 export const GATE_KEY = 'hhss-gate-v1'
 
+/** 비밀번호 칸 아래 안내 문구. 비워 두면 나오지 않는다 */
+export const GATE_NOTICE = '12월 19일 오후 1시에 공개됩니다'
+/** 이 시각(한국 시간)이 지나면 안내 문구를 감춘다. 가림막 자체는 GATE_ENABLED로 끈다 */
+export const GATE_NOTICE_UNTIL = '2026-12-19T13:00:00+09:00'
+
+export function gateNotice(now = Date.now()) {
+  return GATE_NOTICE && now < Date.parse(GATE_NOTICE_UNTIL) ? GATE_NOTICE : ''
+}
+
 export async function checkPassword(input: string) {
   const data = new TextEncoder().encode('hhss-gate:' + input)
   const digest = await crypto.subtle.digest('SHA-256', data)
