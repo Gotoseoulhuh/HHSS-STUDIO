@@ -165,7 +165,7 @@ function Behind({ b, id }: { b: BehindBlock; id: string }) {
             <div className="behind__letter" data-reveal tabIndex={0} role="group" aria-label={`${p.name}의 손글씨 소감`}>
               <img src={asset(p.letter.src ?? '')} alt={p.letter.alt} loading="lazy" decoding="async" style={{ aspectRatio: String(p.letter.ratio) }} />
             </div>
-            <img className="behind__sign" data-reveal src={asset(p.sign.src ?? '')} alt={p.sign.alt} loading="lazy" decoding="async" style={{ aspectRatio: String(p.sign.ratio) }} />
+            {p.sign && <img className="behind__sign" data-reveal src={asset(p.sign.src ?? '')} alt={p.sign.alt} loading="lazy" decoding="async" style={{ aspectRatio: String(p.sign.ratio) }} />}
           </div>
         </div>
         )

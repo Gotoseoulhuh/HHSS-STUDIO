@@ -1,5 +1,5 @@
 import { festival, type FestivalFilm } from '../data/festival'
-import type { MediaRef } from '../data/types'
+import type { MediaRef, Work } from '../data/types'
 import { getWork } from './content'
 
 const PREVIEW_KEY = 'hhss-festival-preview'
@@ -64,10 +64,9 @@ export interface FestivalEntry {
   role?: string
   team?: string
   poster?: MediaRef
-  /** 작품 소개 주소 (HHSS 작품만) */
+  /** 작품 소개 주소: HHSS 작품은 /works/…, 다른 팀 작품은 소개 페이지가 있을 때 /festival/… */
   to?: string
   watchUrl?: string
-  voices: MediaRef[]
 }
 
 /** 상영작 목록을 화면용으로 풀어 준다 (HHSS 작품은 작품 소개로 잇고, 영상 주소가 있으면 가져옴) */
@@ -81,9 +80,8 @@ export function listFestivalFilms(): FestivalEntry[] {
       role: f.role,
       team: f.team,
       poster: f.poster ?? w?.cover,
-      to: w ? `/works/${w.slug}` : undefined,
+      to: w ? `/works/${w.slug}` : f.page ? `/festival/${f.page.slug}` : undefined,
       watchUrl: f.watchUrl ?? w?.videoUrl,
-      voices: f.voices ?? [],
     }
   })
 }
@@ -112,4 +110,38 @@ export function hidePopup(scope: 'session' | 'today') {
     sessionStorage.setItem(HIDE_KEY, '1')
     if (scope === 'today') localStorage.setItem(HIDE_KEY, todayKST())
   } catch { /* 저장 불가 환경: 이번 화면에서만 닫힘 */ }
+}
+
+/**
+ * 영화제 작품 소개(/festival/:slug): 다른 팀 작품의 page 내용을 HHSS 작품 소개와 같은 틀(Work)로 풀고,
+ * '다음 상영작'은 상영 순서에서 그다음의 소개가 있는 작품(HHSS 작품 포함)으로 잇는다.
+ */
+export function getFestivalFilmPage(slug: string) {
+  const i = festival.lineup.findIndex((f) => f.page?.slug === slug)
+  if (i < 0) return null
+  const f = festival.lineup[i]
+  const p = f.page!
+  const work: Work = {
+    kind: 'work',
+    slug: p.slug,
+    title: f.title,
+    titleLines: p.titleLines,
+    summary: p.summary,
+    featured: false,
+    order: i + 1,
+    publishedAt: `${festival.days[0]}T00:00:00+09:00`,
+    cover: p.cover,
+    workType: p.workType ?? '학생단편영화',
+    year: p.year ?? Number(festival.days[0].slice(0, 4)),
+    release: p.release,
+    genre: p.genre,
+    runtime: p.runtime,
+    credits: p.credits,
+    roles: [],
+    videoUrl: f.watchUrl,
+    blocks: p.blocks,
+  }
+  const films = listFestivalFilms()
+  const linked = [...films.slice(i + 1), ...films.slice(0, i)].find((e) => e.to)
+  return { work, film: films[i], next: linked }
 }

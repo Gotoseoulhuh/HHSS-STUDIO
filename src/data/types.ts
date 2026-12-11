@@ -79,8 +79,8 @@ export interface BehindBlock {
     still?: MediaRef
     /** 손글씨 소감 (투명 배경 그림). alt에 글 전문을 적는다 */
     letter: MediaRef
-    /** 사인 (투명 배경 그림) */
-    sign: MediaRef
+    /** 사인 (투명 배경 그림). 따로 없으면 생략 */
+    sign?: MediaRef
   }[]
 }
 /**

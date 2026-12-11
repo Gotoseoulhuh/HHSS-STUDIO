@@ -109,20 +109,3 @@ a.fest-film__link:hover .fest-film__poster img { transform: scale(1.03); }
 .fest-online span:first-child { font-size: .62em; font-weight: 600; color: var(--text); }
 .fest-online span:nth-child(3) { margin-top: .5em; font-family: var(--font-ui); font-size: max(1rem, .42em); font-weight: 400; color: var(--text); }
 
-/* 작품 카드의 소감 단추 */
-.fest-film__voices { display: grid; gap: 6px; justify-items: start; }
-.fest-film__voices-btn { border-color: rgb(58 155 218 / .55); color: var(--title); }
-.fest-film__voices-who { margin: 0; font-family: var(--font-ui); font-size: .875rem; color: var(--text); word-break: keep-all; }
-
-/* 소감 읽기 창 (components/FestivalVoices.tsx): 손글씨가 읽히도록 폭을 넓게, 세로로 스크롤 */
-.fest-voices { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: inherit;
-  overflow-y: auto; overscroll-behavior: contain; }
-.fest-voices::backdrop { background: rgb(5 8 7 / .88); animation: fade-in 240ms var(--ease-out) both; }
-.fest-voices__panel { width: min(100%, 920px); margin: 0 auto; padding: 0 clamp(12px, 3vw, 32px) clamp(40px, 6vw, 80px); display: grid; gap: clamp(28px, 4vw, 48px); animation: lb-in 320ms var(--ease-out) both; }
-.fest-voices__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0;
-  background: linear-gradient(rgb(5 8 7 / .96) 70%, rgb(5 8 7 / 0)); }
-.fest-voices__title { font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); }
-.fest-voices__team { margin: 4px 0 0; font-family: var(--font-ui); font-size: .9375rem; color: var(--text); }
-.fest-voice { margin: 0; display: grid; gap: 10px; }
-.fest-voice__name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--title); }
-.fest-voice img { display: block; width: 100%; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 12px 40px rgb(0 0 0 / .45); }

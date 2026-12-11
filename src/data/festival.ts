@@ -5,11 +5,32 @@
  * 미리 보기: 주소 끝에 ?festival=on 을 붙이면 기간이 아니어도 이벤트창·메뉴가 나온다(그 탭에서만).
  *            ?festival=off 를 붙이면 원래대로 돌아간다.
  */
-import type { MediaRef } from './types'
+import type { MediaRef, WorkBlock } from './types'
 
 const DIR = 'assets/festival/3rd'
 
-/** 상영작. slug가 있으면 그 작품 소개(/works/slug)로 이어진다 */
+/**
+ * 다른 학교·팀 작품의 소개 페이지(/festival/:slug). HHSS 작품 소개(크게 소리치며·TAKE YOUR MARK)와 같은 틀:
+ * 대표 이미지 위 제목 → 공개·장르·러닝타임·크레딧 → 블록(기획 의도 note, 프레임 뒤에서 behind, 줄거리 story, 메이킹 gallery …)
+ */
+export interface FestivalFilmPage {
+  /** 주소 (/festival/slug) */
+  slug: string
+  /** 첫 화면 제목 아래 한 줄 */
+  summary: string
+  /** 첫 화면 대표 이미지(가로) */
+  cover: MediaRef
+  titleLines?: string[]
+  workType?: string
+  year?: number
+  release?: string
+  genre?: string
+  runtime?: string
+  credits: string[]
+  blocks: WorkBlock[]
+}
+
+/** 상영작. slug가 있으면 HHSS 작품 소개(/works/slug)로, page가 있으면 영화제 작품 소개(/festival/page.slug)로 이어진다 */
 export interface FestivalFilm {
   /** HHSS 작품이면 작품 주소(src/data/site.ts의 slug) */
   slug?: string
@@ -21,8 +42,8 @@ export interface FestivalFilm {
   poster?: MediaRef
   /** 온라인으로 볼 수 있는 주소(유튜브 등). 넣으면 '영화 보기' 단추가 생긴다 */
   watchUrl?: string
-  /** 지도교사·제작진 소감(손글씨 편지 등). caption = 카드와 편지 위에 나오는 이름 (예: '지도교사 이상환') */
-  voices?: MediaRef[]
+  /** 다른 학교·팀 작품의 소개 페이지 내용 */
+  page?: FestivalFilmPage
 }
 
 /** 상영 순서의 한 부. films: 이 부에서 상영하는 편 수(lineup 순서대로 앞에서부터 나눔) */
@@ -43,15 +64,15 @@ export interface FestivalSlot {
   note?: string
 }
 
-/** ratio: 원본 포스터는 900×1273 안팎, 라인업 포스터에서 잘라낸 것은 230×326 */
-/** 소감 이미지 (public/assets/festival/3rd/voices/) */
-const voice = (file: string, caption: string, alt: string, ratio = 1400 / 1810): MediaRef => ({
-  src: `${DIR}/voices/${file}.jpg`,
+/** 작품 소개 페이지 그림 (public/assets/festival/3rd/films/작품/) */
+const film = (dir: string, file: string, w: number, h: number, alt: string, caption?: string): MediaRef => ({
+  src: `${DIR}/films/${dir}/${file}`,
   alt,
   caption,
-  ratio,
+  ratio: w / h,
 })
 
+/** ratio: 원본 포스터는 900×1273 안팎, 라인업 포스터에서 잘라낸 것은 230×326 */
 const poster = (file: string, title: string, ratio = 900 / 1273): MediaRef => ({
   src: `${DIR}/poster-${file}.jpg`,
   alt: `〈${title}〉 포스터`,
@@ -59,6 +80,51 @@ const poster = (file: string, title: string, ratio = 900 / 1273): MediaRef => ({
 })
 /** 원본을 아직 못 받아 라인업 포스터에서 잘라낸 것 */
 const CROP = 230 / 326
+
+/* ───────────── 상영작 소개 페이지 ───────────── */
+
+const A = 'ai-jaepan-tag-battle'
+const AI_TAG: FestivalFilmPage = {
+  slug: A,
+  summary: '2050년 로봇이 판결하는 세상, 과연 누구의 잘못인가',
+  cover: film(A, 'cover.jpg', 1920, 801, '교실 칠판 앞 탁자 위에 놓인 AI 판사 로봇과 의사봉, 그 양옆으로 흐릿하게 마주 보는 두 학생'),
+  titleLines: ['AI 재판', 'TAG 배틀'],
+  workType: '학생단편영화',
+  year: 2026,
+  release: '제3회 HHSS 연합영화제 개막작',
+  credits: ['제작 신흥초 영화동아리 SCENE흥스틸러', '지도교사 이상환'],
+  blocks: [
+    {
+      type: 'note',
+      label: "Director's Note · 기획 의도",
+      heading: 'Two Rights,\nbut One Dilemma',
+      paragraphs: [
+        '안녕하세요? 신흥초 영화동아리 SCENE흥 스틸러 지도교사 이상환입니다. 몇 년 전부터 영화 제작 프로젝트에 관심을 가졌고, 언젠가 긴 호흡으로 학생들과 작품 하나 완성해보는 기회를 마련해보고 싶었습니다.',
+        '어떤 이야기를 담을지 고민하던 중 최근 우리 사회와 교육 현장에서 가장 자주 논의되던 교권과 학생 인권이라는 화제에 시선이 갔습니다. 두 가치(two rights)가 하나의 해결 문제(one dilemma)를 마주하는 내용을 담아내고 싶었습니다. 여기에 미래에 인구부족으로 인한 변화와 AI 기술의 발전까지 결합하여 2050년 AI 판사가 나타난 학교 현장이라는 공간적·시간적 배경을 완성하였습니다. AI조차 딜레마에 빠지며 결국 사람과 사람 간의 배려와 존중이 학교 평화의 핵심이라는 것을 전달하고 싶었습니다.',
+        '학생들과 같이 대본도 다듬고 장면을 연출하며 우리의 시선으로 장면을 훔치고자 노력하였습니다. 지도교사로서 학생들과 함께 완성한 이 소소한 단편 영화가 하나의 메세지를 전달하고 학생들의 노고가 많이 들어간 만큼 시청하는 분들에게도 소중하게 다가갔으면 좋겠습니다.',
+        'SCENE흥스틸러 화이팅! HHSS 화이팅!',
+      ],
+      signature: '2026 SCENE흥스틸러 지도교사 이상환',
+      media: film(A, 'note-lee-sanghwan-letter.png', 1400, 1743, '이상환 선생님이 손글씨로 쓴 기획 의도 원본 (옆의 글과 같은 내용)', '이상환 선생님의 손글씨 기획 의도'),
+    },
+    {
+      type: 'behind',
+      label: 'Behind the Frame · 프레임 뒤에서',
+      heading: '힘들었지만\n행복했던 이야기',
+      people: [
+        {
+          name: '김윤아',
+          role: 'Making Film · 메이킹 필름',
+          intro: '신흥초 영화동아리 SCENE흥스틸러에서 메이킹 필름을 맡았다. 찍던 영화를 끝내 다 찍지 못하게 된 일을 겪고도, 부원들과 다시 힘을 모아 〈AI 재판 TAG 배틀〉을 완성해 가는 과정을 곁에서 기록했다.',
+          letter: film(
+            A, 'behind-kim-yuna-letter.png', 1400, 1810,
+            '김윤아의 손글씨 소감 — 안녕하세요? 힘들었지만 행복했던 저희의 이야기를 해볼게요! 영화 당시 모두가 노력해서 저희 동아리 부원, 영화가 조금이나마 빛날 수 있었던 거 같아요. 원래 전에 찍던 영화가 있었는데, 그걸 다 못 찍게 되는 일이 있었어요. 부원, 선생님 얼굴이 어둡고 힘들어 보여 저도 조금이라도 힘들었던 것 같아요. 또 다시 영화를 만드는 게 너무 힘들 것 같아서 불안했는데 부원들이 힘을 내고 선생님들이 도와주셔서 다시 행복한 동아리 생활을 하게 됐어요! 영화를 만들면서 불안하고 힘들었던 점도 있지만 그래도 나가고 싶다는 생각 1도 없이 활동하며 좋은 점만 있다라고 생각하게 해준 우리 동아리 부원, 선생님께 너무 감사하고 고마운 마음이 너무 크네요. 우리 아현, 세윤, 수진, 찬홍이 우리 동아리를 위해 힘써주고 영화를 조금이나마 빛나게 해줘서 고맙고, 원우, 지아, 찬영이도 조연도 해주고 스탭도 해줘서 고맙고, 친구들 덕에 영화가 심심한 데 없이 잘 나와서 고맙고, 한이는 자신이 맡은 역할 잘해주고 불만 없이 특별생을 잘 표현해줘서 고맙고, 지호도 자신의 역할을 잘 표현해주고 맞고소도 너무 좋았어. 그래서 더 고맙고 마지막으로 우리 상환쌤!! 너무 감사하고 내년에도 다시 만나요! — 메이킹 필름 김윤아 올림',
+          ),
+        },
+      ],
+    },
+  ],
+}
 
 export const festival = {
   name: '제3회 HHSS 연합영화제',
@@ -91,10 +157,7 @@ export const festival = {
   /** 상영 순서대로 */
   lineup: [
     { title: 'AI 재판 TAG 배틀', role: '개막작 · 초청작', team: '신흥초 SCENE흥스틸러', poster: poster('ai-jaepan-tag-battle', 'AI 재판 TAG 배틀', 900 / 1265),
-      voices: [
-        voice('ai-jaepan-tag-battle-teacher-lee-sanghwan', '지도교사 이상환', '신흥초 SCENE흥스틸러 지도교사 이상환 선생님의 손글씨 소감. 교권과 학생 인권이라는 두 가치가 하나의 딜레마를 마주하는 이야기에, 2050년 AI 판사가 나타난 학교라는 배경을 더해 사람 사이의 배려와 존중이 학교 평화의 핵심임을 전하고 싶었다는 내용'),
-        voice('ai-jaepan-tag-battle-kim-yuna', '메이킹 필름 김윤아', '신흥초 SCENE흥스틸러 메이킹 필름 김윤아 학생의 손글씨 소감. 찍던 영화를 다 못 찍게 되어 힘들었지만 부원들과 선생님 덕분에 다시 행복한 동아리 생활을 하게 되었다며 친구들과 상환쌤에게 고마움을 전하는 내용'),
-      ] },
+      page: AI_TAG },
     { slug: 'take-your-mark', title: 'TAKE YOUR MARK', role: '메인작', team: '천안시 체육회 수영단 · 2025 내포스튜디오', poster: poster('take-your-mark', 'TAKE YOUR MARK') },
     { title: '네 번째 사과', role: '메인작', team: '용봉초 Ready, Action!', poster: poster('ne-beonjjae-sagwa', '네 번째 사과', CROP) },
     { title: '단잠', role: '메인작', team: '한올초 한올빛', poster: poster('danjam', '단잠') },

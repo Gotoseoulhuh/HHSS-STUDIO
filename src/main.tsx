@@ -8,6 +8,7 @@ import { routerBase } from './lib/url'
 import { About } from './pages/About'
 import { AdminHome } from './pages/admin/AdminHome'
 import { Festival } from './pages/Festival'
+import { FestivalFilm } from './pages/FestivalFilm'
 import { Guestbook } from './pages/Guestbook'
 import { Home } from './pages/Home'
 import { Journal } from './pages/Journal'
@@ -48,6 +49,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="about" element={<About />} />
           <Route path="guestbook" element={<Guestbook />} />
           <Route path="festival" element={<Festival />} />
+          <Route path="festival/:slug" element={<FestivalFilm />} />
           <Route path="admin/*" element={<AdminHome />} />
           <Route path="*" element={<NotFound />} />
         </Route>
