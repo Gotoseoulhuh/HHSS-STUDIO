@@ -21,6 +21,8 @@ export interface FestivalFilm {
   poster?: MediaRef
   /** 온라인으로 볼 수 있는 주소(유튜브 등). 넣으면 '영화 보기' 단추가 생긴다 */
   watchUrl?: string
+  /** 지도교사·제작진 소감(손글씨 편지 등). caption = 카드와 편지 위에 나오는 이름 (예: '지도교사 이상환') */
+  voices?: MediaRef[]
 }
 
 /** 상영 순서의 한 부. films: 이 부에서 상영하는 편 수(lineup 순서대로 앞에서부터 나눔) */
@@ -42,6 +44,14 @@ export interface FestivalSlot {
 }
 
 /** ratio: 원본 포스터는 900×1273 안팎, 라인업 포스터에서 잘라낸 것은 230×326 */
+/** 소감 이미지 (public/assets/festival/3rd/voices/) */
+const voice = (file: string, caption: string, alt: string, ratio = 1400 / 1810): MediaRef => ({
+  src: `${DIR}/voices/${file}.jpg`,
+  alt,
+  caption,
+  ratio,
+})
+
 const poster = (file: string, title: string, ratio = 900 / 1273): MediaRef => ({
   src: `${DIR}/poster-${file}.jpg`,
   alt: `〈${title}〉 포스터`,
@@ -80,7 +90,11 @@ export const festival = {
 
   /** 상영 순서대로 */
   lineup: [
-    { title: 'AI 재판 TAG 배틀', role: '개막작 · 초청작', team: '신흥초 SCENE흥스틸러', poster: poster('ai-jaepan-tag-battle', 'AI 재판 TAG 배틀', 900 / 1265) },
+    { title: 'AI 재판 TAG 배틀', role: '개막작 · 초청작', team: '신흥초 SCENE흥스틸러', poster: poster('ai-jaepan-tag-battle', 'AI 재판 TAG 배틀', 900 / 1265),
+      voices: [
+        voice('ai-jaepan-tag-battle-teacher-lee-sanghwan', '지도교사 이상환', '신흥초 SCENE흥스틸러 지도교사 이상환 선생님의 손글씨 소감. 교권과 학생 인권이라는 두 가치가 하나의 딜레마를 마주하는 이야기에, 2050년 AI 판사가 나타난 학교라는 배경을 더해 사람 사이의 배려와 존중이 학교 평화의 핵심임을 전하고 싶었다는 내용'),
+        voice('ai-jaepan-tag-battle-kim-yuna', '메이킹 필름 김윤아', '신흥초 SCENE흥스틸러 메이킹 필름 김윤아 학생의 손글씨 소감. 찍던 영화를 다 못 찍게 되어 힘들었지만 부원들과 선생님 덕분에 다시 행복한 동아리 생활을 하게 되었다며 친구들과 상환쌤에게 고마움을 전하는 내용'),
+      ] },
     { slug: 'take-your-mark', title: 'TAKE YOUR MARK', role: '메인작', team: '천안시 체육회 수영단 · 2025 내포스튜디오', poster: poster('take-your-mark', 'TAKE YOUR MARK') },
     { title: '네 번째 사과', role: '메인작', team: '용봉초 Ready, Action!', poster: poster('ne-beonjjae-sagwa', '네 번째 사과', CROP) },
     { title: '단잠', role: '메인작', team: '한올초 한올빛', poster: poster('danjam', '단잠') },

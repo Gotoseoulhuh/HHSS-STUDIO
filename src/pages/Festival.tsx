@@ -1,10 +1,12 @@
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ConceptToc, type TocItem } from '../components/ConceptToc'
+import { FestivalVoices } from '../components/FestivalVoices'
 import { MediaFrame } from '../components/MediaFrame'
 import { festival } from '../data/festival'
 import { pad2 } from '../lib/format'
 import { asset } from '../lib/url'
-import { festivalDateLine, festivalPhase, formatFestivalDay, listFestivalFilms, listFestivalParts } from '../lib/festival'
+import { festivalDateLine, festivalPhase, formatFestivalDay, listFestivalFilms, listFestivalParts, type FestivalEntry } from '../lib/festival'
 
 const filmId = (no: number) => `film-${pad2(no)}`
 
@@ -16,6 +18,10 @@ export function Festival() {
   const parts = listFestivalParts()
   const phase = festivalPhase()
   const days = [...festival.days].sort()
+  // 소감 읽기 창: 연 작품과, 닫으면 초점을 돌려줄 단추
+  const [reading, setReading] = useState<FestivalEntry | null>(null)
+  const opener = useRef<HTMLButtonElement | null>(null)
+  const closeVoices = () => { setReading(null); opener.current?.focus() }
 
   // 오른쪽 목차: 티켓 뒷면처럼 1부 → 무대 인사 → 01~04 → 쉬는 시간 → 2부 → 05~08. 누르면 그 작품 카드로 이동
   const toc: TocItem[] = parts.flatMap((p, pi): TocItem[] => [
@@ -28,6 +34,7 @@ export function Festival() {
   return (
     <div className="fest-page">
       {toc.length > 0 && <ConceptToc items={toc} label="상영 순서" />}
+      {reading && <FestivalVoices title={reading.title} team={reading.team} voices={reading.voices} onClose={closeVoices} />}
       <header className="page-head container fest-head">
         {festival.banner?.src && (
           <div className="fest-banner" data-reveal>
@@ -68,6 +75,18 @@ export function Festival() {
               return (
                 <li key={f.key} id={filmId(f.no)} className="fest-film" data-reveal style={{ ['--i' as string]: i % 4 }}>
                   {f.to ? <Link to={f.to} className="fest-film__link" viewTransition>{inner}</Link> : <div className="fest-film__link">{inner}</div>}
+                  {f.voices.length > 0 && (
+                    <div className="fest-film__voices">
+                      <button
+                        type="button"
+                        className="btn fest-film__voices-btn"
+                        onClick={(e) => { opener.current = e.currentTarget; setReading(f) }}
+                      >
+                        ✎ 소감 {f.voices.length}편 읽기
+                      </button>
+                      <p className="fest-film__voices-who">{f.voices.map((v) => v.caption).filter(Boolean).join(' · ')}</p>
+                    </div>
+                  )}
                   {(f.to || f.watchUrl) && (
                     <p className="fest-film__actions">
                       {f.to && <Link to={f.to} className="btn" viewTransition>작품 소개 →</Link>}

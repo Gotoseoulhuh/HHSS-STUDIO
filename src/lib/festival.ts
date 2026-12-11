@@ -67,6 +67,7 @@ export interface FestivalEntry {
   /** 작품 소개 주소 (HHSS 작품만) */
   to?: string
   watchUrl?: string
+  voices: MediaRef[]
 }
 
 /** 상영작 목록을 화면용으로 풀어 준다 (HHSS 작품은 작품 소개로 잇고, 영상 주소가 있으면 가져옴) */
@@ -82,6 +83,7 @@ export function listFestivalFilms(): FestivalEntry[] {
       poster: f.poster ?? w?.cover,
       to: w ? `/works/${w.slug}` : undefined,
       watchUrl: f.watchUrl ?? w?.videoUrl,
+      voices: f.voices ?? [],
     }
   })
 }
