@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
-import type { BehindBlock, CastBlock, CreditsBlock, GalleryBlock, ListBlock, NoteBlock, StoryBlock, WorkBlock } from '../data/types'
+import type { BehindBlock, CastBlock, CreditsBlock, GalleryBlock, ListBlock, MediaRef, NoteBlock, StoryBlock, VideoBlock, WorkBlock } from '../data/types'
+import { toEmbedUrl } from '../lib/video'
 import { pad2 } from '../lib/format'
 import { asset } from '../lib/url'
 import { ClipScene } from './ClipScene'
@@ -174,6 +175,41 @@ function Behind({ b, id }: { b: BehindBlock; id: string }) {
   )
 }
 
+/** 영화 보기: 유튜브면 페이지 안에서 재생, 아니면 새 창 링크, 주소가 없으면 '곧 공개' */
+function Video({ b, id, title, fallback }: { b: VideoBlock; id: string; title: string; fallback?: MediaRef }) {
+  const embed = toEmbedUrl(b.url)
+  const poster = b.poster ?? fallback
+  return (
+    <>
+      <BlockHead label={b.label} heading={b.heading} id={id} />
+      <div className="video-embed" data-reveal>
+        {embed ? (
+          <iframe
+            src={embed}
+            title={`〈${title}〉 영상`}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <div className="video-embed__soon">
+            {poster?.src && <img src={asset(poster.src)} alt="" loading="lazy" decoding="async" />}
+            <p>
+              {b.url ? (
+                <a href={b.url} className="btn" target="_blank" rel="noopener noreferrer">새 창에서 영화 보기 ↗</a>
+              ) : (
+                <>영상은 곧 이곳에서 공개됩니다</>
+              )}
+            </p>
+          </div>
+        )}
+      </div>
+      {b.note && <p className="video-embed__note" data-reveal>{b.note}</p>}
+    </>
+  )
+}
+
 /** 크레딧: 출연·제작 두 칸, 줄마다 맡은 일 — 이름 */
 function Credits({ b, id }: { b: CreditsBlock; id: string }) {
   return (
@@ -198,7 +234,8 @@ function Credits({ b, id }: { b: CreditsBlock; id: string }) {
   )
 }
 
-export function WorkBlocks({ blocks }: { blocks: WorkBlock[] }) {
+/** title·cover: 영화 보기 블록의 제목(iframe 이름)과 '곧 공개' 그림 */
+export function WorkBlocks({ blocks, title = '', cover }: { blocks: WorkBlock[]; title?: string; cover?: MediaRef }) {
   return (
     <>
       {blocks.map((b, i) => {
@@ -206,7 +243,7 @@ export function WorkBlocks({ blocks }: { blocks: WorkBlock[] }) {
         return (
           <Fragment key={i}>
           {b.enter?.type === 'clip' && <ClipScene src={b.enter.src} poster={b.enter.poster} label={b.enter.label} />}
-          <section className={`block block--${b.type}`} aria-labelledby={id}>
+          <section className={`block block--${b.type}`} aria-labelledby={id} id={b.type === 'video' ? 'watch' : undefined}>
             {b.type === 'story' && <Story b={b} id={id} />}
             {b.type === 'cast' && <Cast b={b} id={id} />}
             {b.type === 'gallery' && <GalleryB b={b} id={id} />}
@@ -214,6 +251,7 @@ export function WorkBlocks({ blocks }: { blocks: WorkBlock[] }) {
             {b.type === 'list' && <List b={b} id={id} />}
             {b.type === 'behind' && <Behind b={b} id={id} />}
             {b.type === 'credits' && <Credits b={b} id={id} />}
+            {b.type === 'video' && <Video b={b} id={id} title={title} fallback={cover} />}
           </section>
           </Fragment>
         )

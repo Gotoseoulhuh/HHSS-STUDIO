@@ -108,6 +108,13 @@ const AI_TAG: FestivalFilmPage = {
       media: film(A, 'note-lee-sanghwan-letter.png', 1400, 1743, '이상환 선생님이 손글씨로 쓴 기획 의도 원본 (옆의 글과 같은 내용)', '이상환 선생님의 손글씨 기획 의도'),
     },
     {
+      // 영상 주소는 아래 lineup의 watchUrl에 넣으면 여기·첫 화면 '▶ 영화 보기'·영화제 카드에 모두 연결된다
+      type: 'video',
+      label: 'Film · 영화 보기',
+      heading: 'AI 재판 TAG 배틀',
+      note: '2027. 1. 19.까지 이곳에서 온라인 상영',
+    },
+    {
       type: 'behind',
       label: 'Behind the Frame · 프레임 뒤에서',
       heading: '힘들었지만\n행복했던 이야기',

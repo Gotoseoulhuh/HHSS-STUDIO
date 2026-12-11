@@ -71,7 +71,9 @@ export function Festival() {
                   {(f.to || f.watchUrl) && (
                     <p className="fest-film__actions">
                       {f.to && <Link to={f.to} className="btn" viewTransition>작품 소개 →</Link>}
-                      {f.watchUrl && <a href={f.watchUrl} className="btn" target="_blank" rel="noopener noreferrer">영화 보기 ↗</a>}
+                      {f.watchUrl && (f.watchHere
+                        ? <Link to={`${f.to}#watch`} className="btn" viewTransition>▶ 영화 보기</Link>
+                        : <a href={f.watchUrl} className="btn" target="_blank" rel="noopener noreferrer">영화 보기 ↗</a>)}
                     </p>
                   )}
                 </li>

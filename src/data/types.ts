@@ -89,6 +89,20 @@ export interface BehindBlock {
  *    src·poster는 public/ 기준 경로. 영상은 소리 없는 mp4, poster는 그 첫 장면 사진
  */
 export type BlockEnter = { type: 'clip'; src: string; poster: string; label?: string }
+/**
+ * Film · 영화 보기 — 페이지 안에서 바로 재생하는 영상(유튜브 일부 공개 등).
+ * url이 없으면 poster 위에 '곧 공개' 안내가 나온다. 이 블록이 있으면 첫 화면에 '▶ 영화 보기' 단추가 생긴다(주소 #watch).
+ */
+export interface VideoBlock {
+  type: 'video'
+  label: string
+  heading: string
+  url?: string
+  /** 영상이 아직 없을 때 보여 줄 그림 (없으면 작품 대표 이미지) */
+  poster?: MediaRef
+  /** 영상 아래 한 줄 (예: '2027. 1. 19.까지 온라인 상영') */
+  note?: string
+}
 /** Credits · 크레딧 — 엔딩 크레딧처럼 출연·제작을 나눠 맡은 일과 이름을 줄줄이 */
 export interface CreditsBlock {
   type: 'credits'
@@ -101,7 +115,7 @@ export interface CreditsBlock {
     rows: { role: string; names: string[] }[]
   }[]
 }
-export type WorkBlock = (StoryBlock | CastBlock | GalleryBlock | NoteBlock | ListBlock | BehindBlock | CreditsBlock) & { enter?: BlockEnter }
+export type WorkBlock = (StoryBlock | CastBlock | GalleryBlock | NoteBlock | ListBlock | BehindBlock | CreditsBlock | VideoBlock) & { enter?: BlockEnter }
 
 export interface Work extends ContentBase {
   kind: 'work'

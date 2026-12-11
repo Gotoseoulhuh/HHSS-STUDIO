@@ -67,6 +67,8 @@ export interface FestivalEntry {
   /** 작품 소개 주소: HHSS 작품은 /works/…, 다른 팀 작품은 소개 페이지가 있을 때 /festival/… */
   to?: string
   watchUrl?: string
+  /** 소개 페이지 안에 영화 보기 블록이 있어 거기서 바로 재생할 수 있는지 */
+  watchHere: boolean
 }
 
 /** 상영작 목록을 화면용으로 풀어 준다 (HHSS 작품은 작품 소개로 잇고, 영상 주소가 있으면 가져옴) */
@@ -82,6 +84,7 @@ export function listFestivalFilms(): FestivalEntry[] {
       poster: f.poster ?? w?.cover,
       to: w ? `/works/${w.slug}` : f.page ? `/festival/${f.page.slug}` : undefined,
       watchUrl: f.watchUrl ?? w?.videoUrl,
+      watchHere: (f.page ?? w)?.blocks.some((b) => b.type === 'video') ?? false,
     }
   })
 }
@@ -139,6 +142,7 @@ export function getFestivalFilmPage(slug: string) {
     credits: p.credits,
     roles: [],
     videoUrl: f.watchUrl,
+    // 영화 보기 블록에 주소를 따로 안 넣었으면 videoUrl(= lineup의 watchUrl)로 채워진다 (WorkArticle)
     blocks: p.blocks,
   }
   const films = listFestivalFilms()
