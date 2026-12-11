@@ -13,13 +13,22 @@ export const GATE_HASH = '5e7586d83edf17c772c93e693ed882b796ee5dd24fa1f72c917553
 /** 통과 기록을 남기는 localStorage 키 (index.html 인라인 스크립트와 같은 값) */
 export const GATE_KEY = 'hhss-gate-v1'
 
+/**
+ * 자동 공개 시각(한국 시간). 이 시각이 지나면 비밀번호 없이 누구나 들어온다(가림막·안내 문구가 저절로 사라짐).
+ * ⚠ index.html 인라인 스크립트의 OPEN_AT과 같은 값이어야 한다. 자동 공개를 안 쓰려면 '' 로.
+ */
+export const GATE_OPEN_AT = '2026-12-19T13:00:00+09:00'
 /** 비밀번호 칸 아래 안내 문구. 비워 두면 나오지 않는다 */
 export const GATE_NOTICE = '12월 19일 오후 1시에 공개됩니다'
-/** 이 시각(한국 시간)이 지나면 안내 문구를 감춘다. 가림막 자체는 GATE_ENABLED로 끈다 */
-export const GATE_NOTICE_UNTIL = '2026-12-19T13:00:00+09:00'
+
+/** 자동 공개 시각이 지났는지 */
+export const isOpenTime = (now = Date.now()) => !!GATE_OPEN_AT && now >= Date.parse(GATE_OPEN_AT)
+
+/** 공개까지 남은 시간(ms). 자동 공개를 안 쓰면 null */
+export const msUntilOpen = (now = Date.now()) => (GATE_OPEN_AT ? Math.max(0, Date.parse(GATE_OPEN_AT) - now) : null)
 
 export function gateNotice(now = Date.now()) {
-  return GATE_NOTICE && now < Date.parse(GATE_NOTICE_UNTIL) ? GATE_NOTICE : ''
+  return GATE_NOTICE && !isOpenTime(now) ? GATE_NOTICE : ''
 }
 
 export async function checkPassword(input: string) {
@@ -30,7 +39,7 @@ export async function checkPassword(input: string) {
 }
 
 export function isUnlocked() {
-  if (!GATE_ENABLED) return true
+  if (!GATE_ENABLED || isOpenTime()) return true
   try { return localStorage.getItem(GATE_KEY) === GATE_HASH } catch { return false }
 }
 

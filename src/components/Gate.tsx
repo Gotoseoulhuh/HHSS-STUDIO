@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { checkPassword, gateNotice, isUnlocked, rememberUnlock } from '../lib/gate'
+import { checkPassword, gateNotice, isUnlocked, msUntilOpen, rememberUnlock } from '../lib/gate'
 import { asset } from '../lib/url'
 
 /** 인트로를 보여 줄지 — index.html 인라인 스크립트와 같은 조건 */
@@ -41,6 +41,20 @@ export function Gate({ children }: { children: ReactNode }) {
       vv.removeEventListener('resize', update)
       vv.removeEventListener('scroll', update)
     }
+  }, [unlocked])
+
+  // 가림막 화면을 띄워 둔 채로 공개 시각이 되면 저절로 열린다 (setTimeout 최대치 약 24일 안쪽일 때만)
+  useEffect(() => {
+    if (unlocked) return
+    const ms = msUntilOpen()
+    if (ms === null || ms > 2 ** 31 - 1) return
+    const t = window.setTimeout(() => {
+      const root = document.documentElement
+      root.classList.remove('is-gated')
+      if (shouldPlayIntro()) root.classList.add('is-intro')
+      setUnlocked(true)
+    }, ms + 500)
+    return () => window.clearTimeout(t)
   }, [unlocked])
 
   // 자동 포커스는 마우스 기기에서만 — 휴대폰은 들어오자마자 키보드가 화면을 가리지 않게
