@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import type { BehindBlock, CastBlock, GalleryBlock, ListBlock, NoteBlock, StoryBlock, WorkBlock } from '../data/types'
+import type { BehindBlock, CastBlock, CreditsBlock, GalleryBlock, ListBlock, NoteBlock, StoryBlock, WorkBlock } from '../data/types'
 import { pad2 } from '../lib/format'
 import { asset } from '../lib/url'
 import { ClipScene } from './ClipScene'
@@ -174,6 +174,30 @@ function Behind({ b, id }: { b: BehindBlock; id: string }) {
   )
 }
 
+/** 크레딧: 출연·제작 두 칸, 줄마다 맡은 일 — 이름 */
+function Credits({ b, id }: { b: CreditsBlock; id: string }) {
+  return (
+    <>
+      <BlockHead label={b.label} heading={b.heading} id={id} />
+      <div className="credits">
+        {b.groups.map((g, gi) => (
+          <div key={g.title} className="credits__group" data-reveal style={{ ['--i' as string]: gi }}>
+            <h3 className="credits__title">{g.title}</h3>
+            <dl className="credits__list">
+              {g.rows.map((r) => (
+                <div key={r.role} className="credits__row">
+                  <dt>{r.role}</dt>
+                  <dd>{r.names.join(' · ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+
 export function WorkBlocks({ blocks }: { blocks: WorkBlock[] }) {
   return (
     <>
@@ -189,6 +213,7 @@ export function WorkBlocks({ blocks }: { blocks: WorkBlock[] }) {
             {b.type === 'note' && <Note b={b} id={id} />}
             {b.type === 'list' && <List b={b} id={id} />}
             {b.type === 'behind' && <Behind b={b} id={id} />}
+            {b.type === 'credits' && <Credits b={b} id={id} />}
           </section>
           </Fragment>
         )

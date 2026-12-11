@@ -89,7 +89,19 @@ export interface BehindBlock {
  *    src·poster는 public/ 기준 경로. 영상은 소리 없는 mp4, poster는 그 첫 장면 사진
  */
 export type BlockEnter = { type: 'clip'; src: string; poster: string; label?: string }
-export type WorkBlock = (StoryBlock | CastBlock | GalleryBlock | NoteBlock | ListBlock | BehindBlock) & { enter?: BlockEnter }
+/** Credits · 크레딧 — 엔딩 크레딧처럼 출연·제작을 나눠 맡은 일과 이름을 줄줄이 */
+export interface CreditsBlock {
+  type: 'credits'
+  label: string
+  heading: string
+  groups: {
+    /** 예: 'Cast · 출연', 'Crew · 제작' */
+    title: string
+    /** role: 맡은 일 (예: '주연 · 교권보호특별생', '촬영') / names: 이름들 */
+    rows: { role: string; names: string[] }[]
+  }[]
+}
+export type WorkBlock = (StoryBlock | CastBlock | GalleryBlock | NoteBlock | ListBlock | BehindBlock | CreditsBlock) & { enter?: BlockEnter }
 
 export interface Work extends ContentBase {
   kind: 'work'

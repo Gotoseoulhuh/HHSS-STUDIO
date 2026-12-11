@@ -123,6 +123,37 @@ const AI_TAG: FestivalFilmPage = {
         },
       ],
     },
+    {
+      type: 'credits',
+      label: 'Credits · 크레딧',
+      heading: 'SCENE흥스틸러',
+      groups: [
+        {
+          title: 'Cast · 출연',
+          rows: [
+            { role: '주연 · 교권보호특별생', names: ['임한'] },
+            { role: '주연 · 학생빌런', names: ['심지호'] },
+            { role: '아나운서', names: ['민찬홍'] },
+            { role: '로봇 음성', names: ['이세윤'] },
+            { role: '조연', names: ['김수진', '김윤아', '김지아', '박찬영', '정아현', '주원우'] },
+          ],
+        },
+        {
+          title: 'Crew · 제작',
+          rows: [
+            { role: '연출', names: ['민찬홍'] },
+            { role: '조연출', names: ['김수진'] },
+            { role: '시나리오', names: ['김지아'] },
+            { role: '촬영', names: ['이세윤', '박찬영'] },
+            { role: '녹음', names: ['정아현'] },
+            { role: '마이크', names: ['주원우'] },
+            { role: '소품', names: ['김윤아'] },
+            { role: '메이킹', names: ['김윤아'] },
+            { role: '지도교사', names: ['이상환'] },
+          ],
+        },
+      ],
+    },
   ],
 }
 

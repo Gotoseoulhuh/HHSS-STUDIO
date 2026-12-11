@@ -137,6 +137,21 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 .work-hero__title .hero-line { display: block; }
 .work-meta { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px 32px; padding: 32px 0 8px; border-bottom: 1px solid var(--line); }
 .work-meta > div { display: grid; gap: 4px; }
+.work-meta dt { font-size: .9375rem; color: var(--text); letter-spacing: .02em; }
+/* 공개·장르·러닝타임·크레딧 값: 가는 손글씨는 작으면 묻혀서 일반 글씨로, 본문보다 한 단계 크고 밝게 */
+.work-meta dd.hand { font-family: var(--font-ui); font-size: clamp(1rem, .95rem + .3vw, 1.125rem); line-height: 1.5; color: var(--text-strong); word-break: keep-all; }
+/* 첫 화면 제목 아래 한 줄 소개: 사진 위에서도 읽히게 크고 밝게 */
+.work-hero__text > .hand { font-size: clamp(1.15rem, 1rem + .8vw, 1.5rem); color: var(--text-strong); text-shadow: 0 1px 12px rgb(0 0 0 / .6); }
+
+/* 크레딧 블록 (엔딩 크레딧) */
+.credits { display: grid; gap: clamp(32px, 4vw, 56px); }
+@media (min-width: 768px) { .credits { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 80px); } }
+.credits__group { display: grid; gap: 14px; align-content: start; }
+.credits__title { font-family: var(--font-ui); font-size: .8125rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--title); }
+.credits__list { margin: 0; border-top: 1px solid var(--line); }
+.credits__row { display: grid; grid-template-columns: minmax(7.5em, 38%) 1fr; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.credits__row dt { font-family: var(--font-ui); font-size: .9375rem; color: var(--text); word-break: keep-all; }
+.credits__row dd { margin: 0; font-family: var(--font-ui); font-weight: 600; font-size: clamp(1rem, .95rem + .3vw, 1.125rem); color: var(--text-strong); word-break: keep-all; }
 
 /* 블록 공통 */
 .block { padding-top: clamp(64px, 9vw, 128px); display: grid; gap: clamp(20px, 3vw, 36px); }
@@ -207,6 +222,7 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 .next-work { padding-top: clamp(64px, 9vw, 128px); }
 .next-work a { padding-top: 32px; }
 .next-work__title { font-size: var(--fs-h1); }
+.next-work .caption { font-family: var(--font-ui); font-size: 1rem; color: var(--text); }
 
 /* 소개 — 활동 */
 /* ── 소개: 경력 · 필모그래피 · 수상 · 상영 (기존 '활동' 목록과 같은 줄 모양·글자 크기) ── */
