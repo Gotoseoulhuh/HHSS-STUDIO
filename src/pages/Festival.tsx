@@ -57,7 +57,7 @@ export function Festival() {
                     <h3 className="fest-film__title">{f.title}</h3>
                   </div>
                   {f.role && <span className="fest-film__role">{f.role}</span>}
-                  {f.team && <p className="caption">{f.team}</p>}
+                  {f.team && <p className="fest-film__team">{f.team}</p>}
                 </>
               )
               return (
@@ -93,7 +93,7 @@ export function Festival() {
                     <li key={f.key}>
                       <span className="fest-part__no">{pad2(f.no)}</span>
                       <span className="fest-part__film">{f.to ? <Link to={f.to} viewTransition>{f.title}</Link> : f.title}</span>
-                      {f.team && <span className="caption">{f.team}</span>}
+                      {f.team && <span className="fest-part__team">{f.team}</span>}
                     </li>
                   ))}
                 </ol>
