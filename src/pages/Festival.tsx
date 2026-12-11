@@ -34,20 +34,13 @@ export function Festival() {
             <MediaFrame media={festival.banner} eager />
           </div>
         )}
-        <span className="page-head__index" data-reveal>{festival.nameEn}</span>
-        <h1 data-reveal style={{ ['--i' as string]: 1 }}>{festival.name}</h1>
-        {festival.slogan && (
-          <p className="fest-head__slogan" data-reveal style={{ ['--i' as string]: 2 }}>
-            {festival.slogan} <span>{festival.sloganKo}</span>
+        {/* 날짜·장소·표어는 위 티켓 앞면에 다 있으니, 여기에는 온라인 상영 안내만 크게 (A3 포스터 문구) */}
+        <h1 className="visually-hidden">{festival.name} — {festivalDateLine()} {festival.venue} ({PHASE_LABEL[phase]})</h1>
+        {festival.online.length > 0 && (
+          <p className="fest-online" data-reveal>
+            {festival.online.map((line, i) => <span key={i}>{line}</span>)}
           </p>
         )}
-        <p className="fest-head__when" data-reveal style={{ ['--i' as string]: 2 }}>
-          <span className={`fest-badge fest-badge--${phase}`}>{PHASE_LABEL[phase]}</span>
-          <span>{festivalDateLine()}</span>
-          {festival.venue && <span>{festival.venue}</span>}
-        </p>
-        <p className="hand prose" data-reveal style={{ ['--i' as string]: 3 }}>{festival.intro}</p>
-        {festival.online && <p className="fest-head__online" data-reveal style={{ ['--i' as string]: 3 }}>{festival.online}</p>}
         <hr className="rule" data-reveal />
       </header>
 
