@@ -45,7 +45,15 @@ a.fest-film__link:hover .fest-film__poster img { transform: scale(1.03); }
 .fest-film__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* 머리: 배너·표어·온라인 상영 안내 */
-.fest-banner { margin-bottom: clamp(24px, 4vw, 48px); border: 1px solid var(--line); overflow: hidden; background: #05080c; }
+/* 티켓 앞면: 테두리에 로고색(--title·--brand) 빛이 은은하게 숨 쉬듯 */
+.fest-banner { position: relative; margin-bottom: clamp(28px, 4.5vw, 56px); border-radius: 14px; border: 1px solid rgb(58 155 218 / .5); background: #05080c;
+  box-shadow: inset 0 0 0 1px rgb(140 200 240 / .08); }
+.fest-banner .frame { border-radius: 13px; overflow: hidden; }
+.fest-banner::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 14px 1px rgb(58 155 218 / .55), 0 0 48px 6px rgb(58 155 218 / .22), 0 0 110px 18px rgb(12 108 164 / .18);
+  animation: fest-glow 4.8s ease-in-out infinite alternate; }
+@keyframes fest-glow { from { opacity: .5; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fest-banner::before { animation: none; opacity: .8; } }
 .fest-head__slogan { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem); color: var(--title); }
 .fest-head__slogan span { margin-left: .4em; font-weight: 400; font-size: .7em; color: var(--text); }
 .fest-head__online { padding: 12px 16px; border-left: 3px solid var(--title); background: var(--bg-raise); color: var(--text-strong); }
