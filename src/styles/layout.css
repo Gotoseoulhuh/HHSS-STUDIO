@@ -211,6 +211,8 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 .behind__name { font-size: var(--fs-h2); }
 .behind__letter { overflow-x: auto; padding-top: 8px; }
 .behind__letter img { display: block; width: 100%; min-width: 620px; height: auto; }
+.behind__letter--tall { overflow-x: visible; }
+.behind__letter--tall img { min-width: 0; }
 .behind__letter img, .behind__sign { filter: brightness(1.3); } /* 어두운 바탕에서 가는 획이 묻히지 않게 */
 .behind__sign { display: block; width: clamp(140px, 22vw, 220px); height: auto; justify-self: end; }
 @media (min-width: 1200px) {
