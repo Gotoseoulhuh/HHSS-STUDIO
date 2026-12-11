@@ -473,5 +473,5 @@ a.person:hover .person__name { color: var(--title); }
 .video-embed__soon { position: absolute; inset: 0; display: grid; place-items: center; }
 .video-embed__soon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; filter: grayscale(.4); }
 .video-embed__soon p { position: relative; margin: 0; padding: 0 20px; text-align: center; font-family: var(--font-ui); font-weight: 600; font-size: clamp(1rem, .9rem + .6vw, 1.35rem); color: var(--text-strong); text-shadow: 0 1px 12px rgb(0 0 0 / .7); }
-.video-embed__note { margin: 12px 0 0; font-family: var(--font-ui); font-size: 1rem; color: var(--text); }
+.video-embed__note { display: block; margin-top: 10px; font-weight: 400; font-size: clamp(.9375rem, .85rem + .35vw, 1.0625rem); color: var(--text-strong); }
 .work-hero__watch { margin: 8px 0 0; }

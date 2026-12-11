@@ -199,13 +199,15 @@ function Video({ b, id, title, fallback }: { b: VideoBlock; id: string; title: s
               {b.url ? (
                 <a href={b.url} className="btn" target="_blank" rel="noopener noreferrer">새 창에서 영화 보기 ↗</a>
               ) : (
-                <>영상은 곧 이곳에서 공개됩니다</>
+                <>
+                  영상은 곧 이곳에서 공개됩니다
+                  {b.note && <span className="video-embed__note">{b.note}</span>}
+                </>
               )}
             </p>
           </div>
         )}
       </div>
-      {b.note && <p className="video-embed__note" data-reveal>{b.note}</p>}
     </>
   )
 }

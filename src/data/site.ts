@@ -2,6 +2,7 @@
  * 사이트 콘텐츠 — 'HHSS 영화 소개서'(2026)의 원문을 옮긴 것.
  * Supabase 연결 후에는 관리자 화면에서 편집하고, 이 파일은 초기 데이터(시드)로만 쓴다.
  */
+import { ONLINE_NOTE } from './festival'
 import type { Album, MediaRef, Post, Profile, Resource, SiteSettings, Work } from './types'
 
 const img = (dir: string, file: string, w: number, h: number, alt: string, caption?: string): MediaRef => ({
@@ -148,6 +149,12 @@ export const works: Work[] = [
         media: img(K, 'note-gungnamji.jpg', 1920, 1080, '부여 궁남지, 연못 가운데 정자', '부여 궁남지, 연못 가운데 정자'),
       },
       {
+        type: 'video',
+        label: 'Film · 영화 보기',
+        heading: '크게 소리치며',
+        note: ONLINE_NOTE,
+      },
+      {
         type: 'gallery',
         label: 'Making · 2026.04 – 09',
         heading: '6개월간의 대장정',
@@ -206,6 +213,12 @@ export const works: Work[] = [
         ],
         signature: '연출 허상경',
         media: img(T, 'note-pool.jpg', 1920, 1080, '저녁이 되기 직전의 잔잔한 수영장', '저녁이 되기 직전의 잔잔한 수영장'),
+      },
+      {
+        type: 'video',
+        label: 'Film · 영화 보기',
+        heading: 'TAKE YOUR MARK',
+        note: ONLINE_NOTE,
       },
       {
         type: 'list',

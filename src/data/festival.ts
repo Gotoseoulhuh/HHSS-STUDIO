@@ -9,6 +9,9 @@ import type { MediaRef, WorkBlock } from './types'
 
 const DIR = 'assets/festival/3rd'
 
+/** 영상이 아직 없을 때 '영상은 곧 이곳에서 공개됩니다' 바로 아래 나오는 안내 (모든 작품 소개의 영화 보기 블록 공통) */
+export const ONLINE_NOTE = '12월 19일부터 1월 19일까지 이곳에서 온라인 공개됩니다.'
+
 /**
  * 다른 학교·팀 작품의 소개 페이지(/festival/:slug). HHSS 작품 소개(크게 소리치며·TAKE YOUR MARK)와 같은 틀:
  * 대표 이미지 위 제목 → 공개·장르·러닝타임·크레딧 → 블록(기획 의도 note, 프레임 뒤에서 behind, 줄거리 story, 메이킹 gallery …)
@@ -112,7 +115,7 @@ const AI_TAG: FestivalFilmPage = {
       type: 'video',
       label: 'Film · 영화 보기',
       heading: 'AI 재판 TAG 배틀',
-      note: '2027. 1. 19.까지 이곳에서 온라인 상영',
+      note: ONLINE_NOTE,
     },
     {
       type: 'behind',
