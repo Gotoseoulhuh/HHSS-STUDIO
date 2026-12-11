@@ -107,3 +107,4 @@ a.fest-film__link:hover .fest-film__poster img { transform: scale(1.03); }
 .fest-online { margin: 0; display: grid; gap: .2em; font-family: var(--font-display); font-weight: 700; line-height: 1.3; color: var(--title); word-break: keep-all;
   font-size: clamp(1.5rem, 1.1rem + 2vw, 2.6rem); }
 .fest-online span:first-child { font-size: .62em; font-weight: 600; color: var(--text); }
+.fest-online span:nth-child(3) { margin-top: .5em; font-family: var(--font-ui); font-size: max(1rem, .42em); font-weight: 400; color: var(--text); }
