@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import type { Work } from '../data/types'
+import type { CreditsBlock, Work } from '../data/types'
+import { CreditsRoll } from './CreditsRoll'
 import { MediaFrame } from './MediaFrame'
 import { WorkBlocks } from './WorkBlocks'
 
@@ -26,8 +27,12 @@ export function WorkArticle({ work, back, next, after }: Props) {
     ['크레딧', work.credits.join(' · ')],
   ]
 
+  // 크레딧 블록이 있으면 넓은 화면에서 오른쪽 엔딩 크레딧으로 (아래 블록은 좁은 화면에서만)
+  const credits = work.blocks.find((b): b is CreditsBlock & { enter?: undefined } => b.type === 'credits')
+
   return (
-    <article>
+    <article className={credits ? 'has-credits-roll' : undefined}>
+      {credits && <CreditsRoll block={credits} />}
       {/* 첫 화면: 대표 이미지 위에 제목 */}
       <header className="work-hero">
         <MediaFrame media={work.cover} className="work-hero__media hero-zoom" eager />
@@ -43,7 +48,7 @@ export function WorkArticle({ work, back, next, after }: Props) {
         </div>
       </header>
 
-      <div className="container">
+      <div className="container work-body">
         <dl className="detail-meta work-meta" data-reveal>
           {meta.filter(([, v]) => v).map(([k, v]) => (
             <div key={k}>
