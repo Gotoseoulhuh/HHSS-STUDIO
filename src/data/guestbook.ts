@@ -2,7 +2,9 @@
  * 방명록 키워드. 감상문을 쓰는 순서(누구 → 무엇이 → 어떻게 → 한마디)대로 고르게 한다.
  * 작품·개념·사진 목록은 콘텐츠에서 자동으로 만들어서, 작품이 늘면 키워드도 함께 는다.
  */
+import { festival } from './festival'
 import { listAlbums, listConcepts, listWorks } from '../lib/content'
+import { isFestivalSeason } from '../lib/festival'
 
 /** 한마디 아래에 놓이는 질문 세 개 (옆 버튼을 눌러야 키워드가 펼쳐짐) */
 export const GUEST_QUESTIONS = {
@@ -15,9 +17,12 @@ export const GUEST_ROLES =['학생', '학부모', '관객', '함께 작업하고
 
 export interface FavoriteGroup { label: string; items: string[] }
 
+/** 영화제 기간(이벤트창이 나오는 동안)에는 상영작을 맨 앞에. 상영작에 든 HHSS 작품은 '작품'에서 빼서 두 번 나오지 않게 */
 export function favoriteGroups(): FavoriteGroup[] {
+  const fest = isFestivalSeason() ? festival.lineup.map((f) => `〈${f.title}〉`) : []
   return [
-    { label: '작품', items: listWorks().map((w) => `〈${w.title}〉`) },
+    { label: `${festival.name.replace('HHSS ', '')} 상영작`, items: fest },
+    { label: '작품', items: listWorks().map((w) => `〈${w.title}〉`).filter((t) => !fest.includes(t)) },
     { label: '영화 개념', items: listConcepts().map((c) => c.nameKo) },
     { label: '사진', items: listAlbums().map((a) => a.title) },
     { label: '그 밖에', items: ['인트로 영상', '소개·필모그래피', '사이트 디자인'] },

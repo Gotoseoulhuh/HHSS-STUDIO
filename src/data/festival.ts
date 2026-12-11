@@ -167,6 +167,42 @@ const AI_TAG: FestivalFilmPage = {
   ],
 }
 
+/**
+ * 아직 기획 의도·소감·크레딧을 받지 못한 작품의 소개 페이지 틀.
+ * 자료가 오면 blocks를 AI_TAG처럼 채운다: 기획 의도(note) → 영화 보기(video) → 프레임 뒤에서(behind) → 크레딧(credits).
+ * 대표 이미지는 가로 스틸컷을 받기 전까지 포스터를 흐리게 깐 그림.
+ */
+const pending = (slug: string, title: string, team: string, release: string, cover: MediaRef, summary = `${team}에서 만든 학생단편영화`): FestivalFilmPage => ({
+  slug,
+  summary,
+  cover,
+  release,
+  credits: [`제작 ${team}`],
+  blocks: [
+    {
+      type: 'note',
+      label: "Director's Note · 기획 의도",
+      heading: `${title}`,
+      paragraphs: ['지도교사의 기획 의도가 곧 이곳에 실립니다.'],
+    },
+    { type: 'video', label: 'Film · 영화 보기', heading: title, note: ONLINE_NOTE },
+    {
+      type: 'credits',
+      label: 'Credits · 크레딧',
+      heading: team,
+      groups: [{ title: 'Crew · 제작', rows: [{ role: '제작', names: [team] }] }],
+    },
+  ],
+})
+const posterCover = (dir: string, title: string) => film(dir, 'cover.jpg', 1920, 800, `〈${title}〉 포스터`)
+
+const NE_BEONJJAE = pending('ne-beonjjae-sagwa', '네 번째 사과', '용봉초 Ready, Action!', '제3회 HHSS 연합영화제 메인작', posterCover('ne-beonjjae-sagwa', '네 번째 사과'))
+const DANJAM = pending('danjam', '단잠', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('danjam', '단잠'))
+const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3회 HHSS 연합영화제 초청작', posterCover('gyeongchip', '경칩'))
+const AEMAE = pending('aemae', '애매', '덕산고 휴넥트', '제3회 HHSS 연합영화제 초청작',
+  film('aemae', 'cover.jpg', 1620, 1080, '카페 유리창 앞 계단에 대본을 들고 나란히 앉아 웃는 세 학생, 유리창 위에 커다란 제목 글씨 〈애매〉'))
+const GIMAKHIN = pending('gimakhin-dojeon', '기막힌 도전', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('gimakhin-dojeon', '기막힌 도전'))
+
 export const festival = {
   name: '제3회 HHSS 연합영화제',
   nameEn: '3rd HHSS FILM FESTIVAL',
@@ -200,11 +236,11 @@ export const festival = {
     { title: 'AI 재판 TAG 배틀', role: '개막작 · 초청작', team: '신흥초 SCENE흥스틸러', poster: poster('ai-jaepan-tag-battle', 'AI 재판 TAG 배틀', 900 / 1265),
       page: AI_TAG },
     { slug: 'take-your-mark', title: 'TAKE YOUR MARK', role: '메인작', team: '천안시 체육회 수영단 · 2025 내포스튜디오', poster: poster('take-your-mark', 'TAKE YOUR MARK') },
-    { title: '네 번째 사과', role: '메인작', team: '용봉초 Ready, Action!', poster: poster('ne-beonjjae-sagwa', '네 번째 사과', CROP) },
-    { title: '단잠', role: '메인작', team: '한울초 한울빛', poster: poster('danjam', '단잠') },
-    { title: '경칩', role: '초청작', team: '쌍용중 필름온', poster: poster('gyeongchip', '경칩') },
-    { title: '애매', role: '초청작', team: '덕산고 휴넥트', poster: poster('aemae', '애매', CROP) },
-    { title: '기막힌 도전', role: '메인작', team: '한울초 한울빛', poster: poster('gimakhin-dojeon', '기막힌 도전') },
+    { title: '네 번째 사과', role: '메인작', team: '용봉초 Ready, Action!', poster: poster('ne-beonjjae-sagwa', '네 번째 사과', CROP), page: NE_BEONJJAE },
+    { title: '단잠', role: '메인작', team: '한울초 한울빛', poster: poster('danjam', '단잠'), page: DANJAM },
+    { title: '경칩', role: '초청작', team: '쌍용중 필름온', poster: poster('gyeongchip', '경칩'), page: GYEONGCHIP },
+    { title: '애매', role: '초청작', team: '덕산고 휴넥트', poster: poster('aemae', '애매', CROP), page: AEMAE },
+    { title: '기막힌 도전', role: '메인작', team: '한울초 한울빛', poster: poster('gimakhin-dojeon', '기막힌 도전'), page: GIMAKHIN },
     { slug: 'keuge-sorichimyeo', title: '크게 소리치며', role: '폐막작', team: '내포초 내포스튜디오', poster: poster('keuge-sorichimyeo', '크게 소리치며') },
   ] as FestivalFilm[],
 

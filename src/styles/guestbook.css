@@ -116,18 +116,13 @@
 .gb-summary b { font-weight: 400; opacity: .7; margin-left: 2px; }
 .gb-badge--dim { color: var(--text); background: transparent; border-color: var(--line); }
 
-/* 아래에서 위로 흐르기: 같은 묶음 2개를 이어 붙이고 절반만큼 올린 뒤 반복 */
+/* 아래에서 위로 흐르기: 같은 묶음 2개를 이어 붙이고 한 묶음만큼 올라가면 처음으로 (움직임은 Guestbook.tsx의 Ticker가 매 프레임 씀)
+   휠·손가락 끌기·화살표로 올리고 내릴 수 있게, 손가락으로 끄는 동안 페이지가 같이 밀리지 않도록 touch-action: none */
 .gb-ticker { flex: 1; min-height: 0; overflow: hidden; position: relative; }
-.gb-ticker.is-moving { -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent); }
+.gb-ticker.is-moving { -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent); touch-action: none; }
+.gb-ticker.is-moving:focus-visible { outline: 1px solid var(--brand); outline-offset: 4px; }
 .gb-ticker:not(.is-moving) { overflow-y: auto; }
-.gb-ticker.is-moving .gb-ticker__track { animation: gb-rise linear infinite; }
-.gb-ticker:hover .gb-ticker__track, .gb-ticker:focus-within .gb-ticker__track { animation-play-state: paused; }
-@keyframes gb-rise { from { transform: translateY(0); } to { transform: translateY(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .gb-ticker.is-moving { overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
-  .gb-ticker.is-moving .gb-ticker__track { animation: none; }
-  .gb-ticker__copy { display: none; }
-}
+.gb-ticker__track { will-change: transform; }
 
 .gb-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .gb-ticker .gb-list { border-top: 0; } /* 이어 붙인 두 묶음 사이에 선이 겹치지 않게 */

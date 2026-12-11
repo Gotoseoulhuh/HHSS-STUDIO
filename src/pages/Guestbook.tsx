@@ -102,32 +102,92 @@ function Entry({ e }: { e: GuestEntry }) {
 
 /**
  * 남겨진 글: 상품 후기처럼 아래에서 위로 천천히 밀려 올라감.
- * 글 묶음을 두 번 이어 붙이고 절반만큼 올린 뒤 처음으로 돌아가 끊김 없이 반복.
- * 글이 적어 칸을 다 채우지 못하면 움직이지 않고 그대로 보여 줌. 마우스를 올리거나 초점이 들어오면 멈춤.
+ * 글 묶음을 두 번 이어 붙이고, 한 묶음 높이만큼 올라가면 처음으로 돌아가 끊김 없이 반복.
+ * 마우스 휠·손가락으로 끌기·위아래 화살표로 올리거나 내려서 원하는 글(내 글)을 빨리 찾을 수 있다.
+ * 직접 움직이면 잠깐 멈췄다가 다시 흐르고, 마우스를 올려 두거나 초점이 들어와 있는 동안에는 멈춤.
+ * 글이 적어 칸을 다 채우지 못하거나 '동작 줄이기' 설정이면 흐르지 않고 보통 스크롤로 보여 줌.
  */
+const TICK_SPEED = 28 // 1초에 28px
+const TICK_REST = 2500 // 직접 움직인 뒤 다시 흐르기까지 (ms)
 function Ticker({ entries }: { entries: GuestEntry[] }) {
   const boxRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
-  const [dur, setDur] = useState(0) // 0이면 멈춤
+  const [moving, setMoving] = useState(false)
 
   useLayoutEffect(() => {
     const box = boxRef.current, list = listRef.current
     if (!box || !list) return
-    const measure = () => {
-      const h = list.offsetHeight
-      setDur(h > box.clientHeight ? h / 28 : 0) // 1초에 28px
-    }
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const measure = () => setMoving(!reduce && list.offsetHeight > box.clientHeight)
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(box); ro.observe(list)
     return () => ro.disconnect()
   }, [entries])
 
+  useEffect(() => {
+    const box = boxRef.current, track = trackRef.current, list = listRef.current
+    if (!moving || !box || !track || !list) return
+    let off = 0, last = performance.now(), rest = 0, hover = false, raf = 0
+    let dragY: number | null = null
+    const wrap = (v: number) => { const h = list.offsetHeight; return h ? ((v % h) + h) % h : 0 }
+    const move = (d: number) => { off = wrap(off + d); rest = performance.now() + TICK_REST; track.style.transform = `translate3d(0, ${-off}px, 0)` }
+    const tick = (t: number) => {
+      const dt = Math.min(0.1, (t - last) / 1000)
+      last = t
+      if (!hover && dragY === null && t > rest && !box.contains(document.activeElement)) {
+        off = wrap(off + TICK_SPEED * dt)
+        track.style.transform = `translate3d(0, ${-off}px, 0)`
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      move(e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? box.clientHeight : 1))
+    }
+    const onKey = (e: KeyboardEvent) => {
+      const step = { ArrowDown: 60, ArrowUp: -60, PageDown: box.clientHeight * 0.8, PageUp: -box.clientHeight * 0.8 }[e.key]
+      if (step) { e.preventDefault(); move(step) }
+    }
+    const onDown = (e: PointerEvent) => { if (e.pointerType !== 'mouse') { dragY = e.clientY; box.setPointerCapture(e.pointerId) } }
+    const onMove = (e: PointerEvent) => { if (dragY !== null) { move(dragY - e.clientY); dragY = e.clientY } }
+    const onUp = () => { dragY = null }
+    const onEnter = (e: PointerEvent) => { if (e.pointerType === 'mouse') hover = true }
+    const onLeave = () => { hover = false }
+
+    track.style.transform = 'translate3d(0, 0, 0)'
+    raf = requestAnimationFrame(tick)
+    box.addEventListener('wheel', onWheel, { passive: false })
+    box.addEventListener('keydown', onKey)
+    box.addEventListener('pointerdown', onDown)
+    box.addEventListener('pointermove', onMove)
+    box.addEventListener('pointerup', onUp)
+    box.addEventListener('pointercancel', onUp)
+    box.addEventListener('pointerenter', onEnter)
+    box.addEventListener('pointerleave', onLeave)
+    return () => {
+      cancelAnimationFrame(raf)
+      box.removeEventListener('wheel', onWheel)
+      box.removeEventListener('keydown', onKey)
+      box.removeEventListener('pointerdown', onDown)
+      box.removeEventListener('pointermove', onMove)
+      box.removeEventListener('pointerup', onUp)
+      box.removeEventListener('pointercancel', onUp)
+      box.removeEventListener('pointerenter', onEnter)
+      box.removeEventListener('pointerleave', onLeave)
+      track.style.transform = ''
+    }
+  }, [moving, entries])
+
   return (
-    <div ref={boxRef} className={`gb-ticker${dur ? ' is-moving' : ''}`}>
-      <div className="gb-ticker__track" style={dur ? { animationDuration: `${dur}s` } : undefined}>
+    <div
+      ref={boxRef} className={`gb-ticker${moving ? ' is-moving' : ''}`}
+      tabIndex={moving ? 0 : undefined} aria-label={moving ? '남겨진 글 (휠이나 위아래 화살표로 넘겨 보기)' : undefined}
+    >
+      <div ref={trackRef} className="gb-ticker__track">
         <ul ref={listRef} className="gb-list">{entries.map((e) => <Entry key={e.id} e={e} />)}</ul>
-        {dur > 0 && <ul className="gb-list gb-ticker__copy" aria-hidden="true">{entries.map((e) => <Entry key={e.id} e={e} />)}</ul>}
+        {moving && <ul className="gb-list gb-ticker__copy" aria-hidden="true">{entries.map((e) => <Entry key={e.id} e={e} />)}</ul>}
       </div>
     </div>
   )
