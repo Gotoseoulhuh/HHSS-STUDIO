@@ -24,6 +24,8 @@ export function CreditsRoll({ block }: { block: CreditsBlock }) {
       const travel = Math.max(0, list.scrollHeight - rail.clientHeight)
       const p = end > start ? Math.min(1, Math.max(0, (window.scrollY - start) / (end - start))) : 1
       list.style.setProperty('--y', `${(-travel * p).toFixed(1)}px`)
+      // 올라간 만큼 위쪽 가장자리를 흐리게 (처음 0px → 48px 이상 올라가면 48px)
+      rail.style.setProperty('--fade-top', `${Math.min(48, travel * p).toFixed(1)}px`)
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
     update()

@@ -449,7 +449,8 @@ a.person:hover .person__name { color: var(--title); }
   .has-credits-roll .block--credits { display: none; }
   .credits-roll { display: block; position: fixed; z-index: 30; right: var(--gutter); top: calc(var(--header-h) + 24px); bottom: calc(var(--footer-h) + 24px); width: 200px; overflow: hidden;
     opacity: 0; translate: 12px 0; pointer-events: none; transition: opacity 500ms var(--ease-out), translate 500ms var(--ease-out);
-    mask-image: linear-gradient(transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+    /* 위쪽 흐림은 크레딧이 올라가기 시작할 때만(--fade-top, CreditsRoll.tsx가 0~48px로 씀) — 처음에는 CREDITS가 또렷하게 */
+    --fade-top: 0px; mask-image: linear-gradient(transparent, #000 var(--fade-top), #000 calc(100% - 48px), transparent); }
   .credits-roll[data-show="on"] { opacity: 1; translate: 0 0; pointer-events: auto; }
   .credits-roll__list { --y: 0px; display: grid; gap: 28px; padding: 40px 0 48px 18px; border-left: 2px solid var(--line); transform: translateY(var(--y)); will-change: transform; }
   .credits-roll__head { margin: 0; font-family: var(--font-ui); font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--text); }
