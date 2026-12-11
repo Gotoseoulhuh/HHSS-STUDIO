@@ -160,10 +160,10 @@ export const festival = {
       page: AI_TAG },
     { slug: 'take-your-mark', title: 'TAKE YOUR MARK', role: '메인작', team: '천안시 체육회 수영단 · 2025 내포스튜디오', poster: poster('take-your-mark', 'TAKE YOUR MARK') },
     { title: '네 번째 사과', role: '메인작', team: '용봉초 Ready, Action!', poster: poster('ne-beonjjae-sagwa', '네 번째 사과', CROP) },
-    { title: '단잠', role: '메인작', team: '한올초 한올빛', poster: poster('danjam', '단잠') },
+    { title: '단잠', role: '메인작', team: '한울초 한울빛', poster: poster('danjam', '단잠') },
     { title: '경칩', role: '초청작', team: '쌍용중 필름온', poster: poster('gyeongchip', '경칩') },
     { title: '애매', role: '초청작', team: '덕산고 휴넥트', poster: poster('aemae', '애매', CROP) },
-    { title: '기막힌 도전', role: '메인작', team: '한올초 한올빛', poster: poster('gimakhin-dojeon', '기막힌 도전') },
+    { title: '기막힌 도전', role: '메인작', team: '한울초 한울빛', poster: poster('gimakhin-dojeon', '기막힌 도전') },
     { slug: 'keuge-sorichimyeo', title: '크게 소리치며', role: '폐막작', team: '내포초 내포스튜디오', poster: poster('keuge-sorichimyeo', '크게 소리치며') },
   ] as FestivalFilm[],
 
