@@ -58,32 +58,42 @@ export function festivalDateLine() {
 
 export interface FestivalEntry {
   key: string
+  /** 상영 순서 (1부터) */
+  no: number
   title: string
-  sub: string
-  summary?: string
-  cover?: MediaRef
-  /** 작품 소개 주소 */
+  role?: string
+  team?: string
+  poster?: MediaRef
+  /** 작품 소개 주소 (HHSS 작품만) */
   to?: string
   watchUrl?: string
 }
 
-/** 상영작 목록을 화면용으로 풀어 준다 (HHSS 작품은 작품 정보에서 제목·사진을 가져옴) */
+/** 상영작 목록을 화면용으로 풀어 준다 (HHSS 작품은 작품 소개로 잇고, 영상 주소가 있으면 가져옴) */
 export function listFestivalFilms(): FestivalEntry[] {
-  return festival.lineup.flatMap((f: FestivalFilm, i): FestivalEntry[] => {
+  return festival.lineup.map((f: FestivalFilm, i): FestivalEntry => {
     const w = f.slug ? getWork(f.slug) : undefined
-    if (w) {
-      return [{
-        key: w.slug,
-        title: w.title,
-        sub: f.sub ?? [w.workType, w.genre, w.runtime].filter(Boolean).join(' · '),
-        summary: w.summary,
-        cover: w.cover,
-        to: `/works/${w.slug}`,
-        watchUrl: f.watchUrl ?? w.videoUrl,
-      }]
+    return {
+      key: f.slug ?? `film-${i}`,
+      no: i + 1,
+      title: f.title,
+      role: f.role,
+      team: f.team,
+      poster: f.poster ?? w?.cover,
+      to: w ? `/works/${w.slug}` : undefined,
+      watchUrl: f.watchUrl ?? w?.videoUrl,
     }
-    if (!f.title) return []
-    return [{ key: `film-${i}`, title: f.title, sub: f.sub ?? '', watchUrl: f.watchUrl }]
+  })
+}
+
+/** 상영 순서를 부별로 나눈다 */
+export function listFestivalParts() {
+  const films = listFestivalFilms()
+  let at = 0
+  return festival.program.map((p) => {
+    const part = { ...p, films: films.slice(at, at + p.films) }
+    at += p.films
+    return part
   })
 }
 

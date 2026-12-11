@@ -54,7 +54,7 @@ export function FestivalPopup() {
   if (!open) return null
 
   const films = listFestivalFilms()
-  const cover = films.find((f) => f.cover?.src)?.cover
+  const cover = festival.banner?.src ? festival.banner : films.find((f) => f.poster?.src)?.poster
   const close = (scope: 'session' | 'today') => {
     hidePopup(scope)
     setOpen(false)
@@ -81,8 +81,9 @@ export function FestivalPopup() {
             {festivalDateLine()}
             {festival.venue && <><br />{festival.venue}</>}
           </p>
+          {festival.slogan && <p className="fest-pop__slogan">{festival.slogan} {festival.sloganKo}</p>}
           {films.length > 0 && (
-            <p className="fest-pop__films">{films.map((f) => `〈${f.title}〉`).join(' ')}</p>
+            <p className="fest-pop__films">상영작 {films.length}편 · {films.map((f) => `〈${f.title}〉`).join(' ')}</p>
           )}
           <Link to="/festival" className="pill pill--solid fest-pop__go" viewTransition onClick={() => hidePopup('session')}>
             상영작 보기 <span aria-hidden="true">→</span>

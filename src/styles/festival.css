@@ -5,13 +5,14 @@
   display: grid; place-items: center; overflow-y: auto; overscroll-behavior: contain; }
 .fest-pop::backdrop { background: rgb(5 8 7 / .78); animation: fade-in 240ms var(--ease-out) both; }
 .fest-pop__panel { width: min(100%, 420px); background: var(--bg-raise); border: 1px solid var(--line); box-shadow: 0 24px 80px rgb(0 0 0 / .5); animation: lb-in 320ms var(--ease-out) both; }
-.fest-pop__cover { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); }
+.fest-pop__cover { aspect-ratio: 1440 / 672; overflow: hidden; border-bottom: 1px solid var(--line); background: #05080c; }
 .fest-pop__cover img { width: 100%; height: 100%; object-fit: cover; }
 .fest-pop__body { display: grid; justify-items: start; gap: 10px; padding: 22px 22px 24px; }
 .fest-pop__label { font-family: var(--font-ui); font-size: .75rem; letter-spacing: .2em; color: var(--text-dim); }
 .fest-pop__title { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 1.9rem); }
 .fest-pop__when { font-family: var(--font-display); font-weight: 600; color: var(--text-strong); line-height: 1.5; }
-.fest-pop__films { font-family: var(--font-hand); font-size: calc(1rem * var(--hand-scale)); color: var(--text); }
+.fest-pop__slogan { font-family: var(--font-display); font-weight: 700; color: var(--title); }
+.fest-pop__films { font-size: var(--fs-caption); line-height: 1.6; color: var(--text); }
 .fest-pop__go { margin-top: 8px; }
 .fest-pop__foot { display: flex; justify-content: space-between; border-top: 1px solid var(--line); }
 .fest-pop__foot button { min-height: 48px; padding: 0 18px; font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--text-dim); transition: color var(--dur-fast); }
@@ -31,12 +32,43 @@
 
 .fest-section { display: grid; gap: clamp(24px, 3vw, 40px); padding-top: clamp(24px, 4vw, 56px); }
 .fest-section + .fest-section { padding-top: clamp(56px, 8vw, 112px); }
-.fest-films { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(40px, 6vw, 72px) clamp(24px, 3vw, 48px); }
-@media (min-width: 768px) { .fest-films { grid-template-columns: 1fr 1fr; } }
-.fest-film { display: grid; gap: 14px; align-content: start; }
-.fest-film .hand { color: var(--text); }
-.fest-film__plain { display: grid; gap: 14px; padding: 24px; border: 1px solid var(--line); }
-.fest-film__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.fest-films { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(16px, 2.4vw, 32px); }
+@media (min-width: 900px) { .fest-films { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fest-film { display: grid; gap: 12px; align-content: start; }
+.fest-film__link { display: grid; gap: 8px; align-content: start; color: inherit; text-decoration: none; }
+.fest-film__poster { overflow: hidden; border: 1px solid var(--line); background: var(--bg-raise); }
+.fest-film__poster img { transition: transform 600ms var(--ease-out); }
+a.fest-film__link:hover .fest-film__poster img { transform: scale(1.03); }
+.fest-film__head { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; }
+.fest-film__title { font-size: clamp(1.05rem, .95rem + .5vw, 1.3rem); color: var(--text-strong); line-height: 1.3; }
+.fest-film__role { justify-self: start; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--title); }
+.fest-film__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 머리: 배너·표어·온라인 상영 안내 */
+.fest-banner { margin-bottom: clamp(24px, 4vw, 48px); border: 1px solid var(--line); overflow: hidden; background: #05080c; }
+.fest-head__slogan { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem); color: var(--title); }
+.fest-head__slogan span { margin-left: .4em; font-weight: 400; font-size: .7em; color: var(--text); }
+.fest-head__online { padding: 12px 16px; border-left: 3px solid var(--title); background: var(--bg-raise); color: var(--text-strong); }
+
+/* 상영 순서 (티켓 뒷면) */
+.fest-parts { display: grid; gap: clamp(32px, 4vw, 56px); }
+@media (min-width: 768px) { .fest-parts { grid-template-columns: 1fr 1fr; } }
+.fest-part { display: grid; gap: 12px; align-content: start; justify-items: start; }
+.fest-part__title { font-size: 1.5rem; color: var(--title); }
+.fest-part__break { padding: 4px 14px; border-radius: 999px; background: var(--bg-raise); border: 1px solid var(--line); font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--text); }
+.fest-part__list { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--line); }
+.fest-part__list li { display: grid; grid-template-columns: 3ch 1fr; gap: 2px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fest-part__no { font-family: var(--font-ui); color: var(--title); font-variant-numeric: tabular-nums; }
+.fest-part__film { color: var(--text-strong); font-weight: 600; }
+.fest-part__film a { color: inherit; }
+.fest-part__list .caption { grid-column: 2; }
+
+/* 포스터·티켓 */
+.fest-prints { display: grid; gap: clamp(24px, 3vw, 40px); align-items: start; }
+@media (min-width: 768px) { .fest-prints { grid-template-columns: 1fr 1.6fr; } }
+.fest-print { margin: 0; display: grid; gap: 8px; }
+.fest-print a { display: block; border: 1px solid var(--line); background: #05080c; }
+.fest-more__motto { font-family: var(--font-display); font-weight: 700; letter-spacing: .02em; color: var(--title); }
 
 .fest-days { display: grid; gap: clamp(24px, 3vw, 48px); }
 @media (min-width: 768px) { .fest-days { grid-template-columns: 1fr 1fr; } }
