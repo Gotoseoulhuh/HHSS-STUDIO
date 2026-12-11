@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
+import { ConceptToc, type TocItem } from '../components/ConceptToc'
 import { MediaFrame } from '../components/MediaFrame'
 import { festival } from '../data/festival'
 import { pad2 } from '../lib/format'
 import { asset } from '../lib/url'
 import { festivalDateLine, festivalPhase, formatFestivalDay, listFestivalFilms, listFestivalParts } from '../lib/festival'
+
+const filmId = (no: number) => `film-${pad2(no)}`
 
 const PHASE_LABEL = { before: '상영 예정', during: '지금 상영 중', after: '상영 종료' } as const
 
@@ -14,8 +17,17 @@ export function Festival() {
   const phase = festivalPhase()
   const days = [...festival.days].sort()
 
+  // 오른쪽 목차: 티켓 뒷면처럼 1부 → 무대 인사 → 01~04 → 쉬는 시간 → 2부 → 05~08. 누르면 그 작품 카드로 이동
+  const toc: TocItem[] = parts.flatMap((p, pi): TocItem[] => [
+    ...(pi > 0 && festival.intermission ? [{ id: `toc-break-${pi}`, label: festival.intermission, kind: 'note' as const }] : []),
+    { id: `toc-part-${pi}`, label: p.label, kind: 'part' as const },
+    ...(p.opening ? [{ id: `toc-open-${pi}`, label: p.opening, kind: 'note' as const }] : []),
+    ...p.films.map((f) => ({ id: filmId(f.no), label: f.title, no: pad2(f.no) })),
+  ])
+
   return (
-    <>
+    <div className="fest-page">
+      {toc.length > 0 && <ConceptToc items={toc} label="상영 순서" />}
       <header className="page-head container fest-head">
         {festival.banner?.src && (
           <div className="fest-banner" data-reveal>
@@ -61,7 +73,7 @@ export function Festival() {
                 </>
               )
               return (
-                <li key={f.key} className="fest-film" data-reveal style={{ ['--i' as string]: i % 4 }}>
+                <li key={f.key} id={filmId(f.no)} className="fest-film" data-reveal style={{ ['--i' as string]: i % 4 }}>
                   {f.to ? <Link to={f.to} className="fest-film__link" viewTransition>{inner}</Link> : <div className="fest-film__link">{inner}</div>}
                   {(f.to || f.watchUrl) && (
                     <p className="fest-film__actions">
@@ -161,6 +173,6 @@ export function Festival() {
           <Link to="/works" className="pill" viewTransition>다른 작품 보기 <span aria-hidden="true">→</span></Link>
         </p>
       </section>
-    </>
+    </div>
   )
 }
