@@ -44,8 +44,8 @@ export interface GalleryBlock {
   label: string
   heading: string
   sub?: string
-  /** photo: 사진 비율대로 / storyboard: 촘촘한 번호 칸 */
-  layout: 'photo' | 'storyboard'
+  /** photo: 사진 비율대로 / storyboard: 촘촘한 번호 칸 / pairs: 두 장씩 한 줄(높이 맞춤) */
+  layout: 'photo' | 'storyboard' | 'pairs'
   groups: { title: string; note?: string; items: MediaRef[] }[]
 }
 export interface NoteBlock {
