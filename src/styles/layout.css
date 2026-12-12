@@ -187,8 +187,10 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 .photo-grid--storyboard .frame { background: #F4F2EE; } /* 스케치 종이색 — 잘리지 않게 담음 */
 .photo-grid--storyboard .frame { aspect-ratio: 3 / 2 !important; }
 /* 두 장씩 한 줄: 사진 비율만큼 너비를 나눠(--w, Gallery.tsx) 한 줄 안의 두 사진 높이가 같고 잘리지 않음 (세로+가로를 섞어도 반듯) */
-.photo-grid--pairs { --gap: clamp(12px, 2vw, 24px); display: flex; flex-wrap: wrap; gap: var(--gap); }
-.photo-grid--pairs > li { flex: none; width: calc((100% - var(--gap)) * var(--w)); }
+.photo-grid--pairs { --gap: clamp(12px, 2vw, 24px); display: flex; flex-wrap: wrap; gap: var(--gap); container-type: inline-size; }
+.photo-grid--pairs > li { flex: none; width: calc((100% - var(--gap)) * var(--w)); height: calc((100cqw - var(--gap)) / var(--rs)); }
+.photo-grid--pairs button { height: 100%; grid-template-rows: minmax(0, 1fr); }
+.photo-grid--pairs .frame { aspect-ratio: auto !important; height: 100%; }
 
 /* 연출의 말 */
 .prose--note { max-width: 40ch; }
