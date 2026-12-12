@@ -104,7 +104,8 @@ function Entry({ e }: { e: GuestEntry }) {
  * 남겨진 글: 상품 후기처럼 아래에서 위로 천천히 밀려 올라감.
  * 글 묶음을 두 번 이어 붙이고, 한 묶음 높이만큼 올라가면 처음으로 돌아가 끊김 없이 반복.
  * 마우스 휠·손가락으로 끌기·위아래 화살표로 올리거나 내려서 원하는 글(내 글)을 빨리 찾을 수 있다.
- * 직접 움직이면 잠깐 멈췄다가 다시 흐르고, 마우스를 올려 두거나 초점이 들어와 있는 동안에는 멈춤.
+ * 마우스를 올리면 서서히 멈추고, 휠은 짧게 미끄러지듯 움직이며, 마우스가 칸 밖으로 나가면 서서히 다시 흐름.
+ * 손가락·화살표로 움직이면 잠깐 멈췄다가 다시 흐름.
  * 글이 적어 칸을 다 채우지 못하거나 '동작 줄이기' 설정이면 흐르지 않고 보통 스크롤로 보여 줌.
  */
 const TICK_SPEED = 28 // 1초에 28px
@@ -129,17 +130,26 @@ function Ticker({ entries }: { entries: GuestEntry[] }) {
   useEffect(() => {
     const box = boxRef.current, track = trackRef.current, list = listRef.current
     if (!moving || !box || !track || !list) return
-    let off = 0, last = performance.now(), rest = 0, hover = false, raf = 0
+    // off: 올라간 거리 · v: 지금 흐르는 속도(멈출 때·다시 흐를 때 부드럽게 바뀜) · glide: 휠·화살표로 아직 덜 움직인 거리
+    let off = 0, v = TICK_SPEED, glide = 0, last = performance.now(), rest = 0, hover = false, raf = 0
     let dragY: number | null = null
-    const wrap = (v: number) => { const h = list.offsetHeight; return h ? ((v % h) + h) % h : 0 }
-    const move = (d: number) => { off = wrap(off + d); rest = performance.now() + TICK_REST; track.style.transform = `translate3d(0, ${-off}px, 0)` }
+    const wrap = (x: number) => { const h = list.offsetHeight; return h ? ((x % h) + h) % h : 0 }
+    const draw = () => { track.style.transform = `translate3d(0, ${(-off).toFixed(1)}px, 0)` }
+    /** 휠·화살표: 한 번에 뛰지 않고 짧게 미끄러지듯 */
+    const move = (d: number) => { glide += d; rest = performance.now() + TICK_REST }
+    /** 손가락으로 끌기: 손가락을 그대로 따라감 */
+    const drag = (d: number) => { off = wrap(off + d); rest = performance.now() + TICK_REST; draw() }
+    // 키보드로 들어온 초점일 때만 멈춤 (마우스로 칸을 눌러 생긴 초점은 칸 밖으로 나가면 다시 흐르게)
+    const keyFocus = () => !!box.querySelector(':focus-visible') || box.matches(':focus-visible')
     const tick = (t: number) => {
       const dt = Math.min(0.1, (t - last) / 1000)
       last = t
-      if (!hover && dragY === null && t > rest && !box.contains(document.activeElement)) {
-        off = wrap(off + TICK_SPEED * dt)
-        track.style.transform = `translate3d(0, ${-off}px, 0)`
-      }
+      const flow = !hover && dragY === null && t > rest && !keyFocus()
+      v += ((flow ? TICK_SPEED : 0) - v) * (1 - Math.exp(-dt * 3)) // 약 1초에 걸쳐 서서히 빨라지고 느려짐
+      const g = glide * (1 - Math.exp(-dt * 10)) // 남은 휠 거리의 일부씩
+      glide -= g
+      if (Math.abs(glide) < 0.3) glide = 0
+      if (v > 0.05 || g !== 0) { off = wrap(off + v * dt + g); draw() }
       raf = requestAnimationFrame(tick)
     }
     const onWheel = (e: WheelEvent) => {
@@ -151,10 +161,10 @@ function Ticker({ entries }: { entries: GuestEntry[] }) {
       if (step) { e.preventDefault(); move(step) }
     }
     const onDown = (e: PointerEvent) => { if (e.pointerType !== 'mouse') { dragY = e.clientY; box.setPointerCapture(e.pointerId) } }
-    const onMove = (e: PointerEvent) => { if (dragY !== null) { move(dragY - e.clientY); dragY = e.clientY } }
+    const onMove = (e: PointerEvent) => { if (dragY !== null) { drag(dragY - e.clientY); dragY = e.clientY } }
     const onUp = () => { dragY = null }
     const onEnter = (e: PointerEvent) => { if (e.pointerType === 'mouse') hover = true }
-    const onLeave = () => { hover = false }
+    const onLeave = (e: PointerEvent) => { if (e.pointerType === 'mouse') { hover = false; rest = 0 } } // 마우스가 칸 밖으로 나가면 기다리지 않고 바로 서서히 다시 흐름
 
     track.style.transform = 'translate3d(0, 0, 0)'
     raf = requestAnimationFrame(tick)
