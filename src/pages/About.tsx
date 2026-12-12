@@ -129,7 +129,7 @@ export function About() {
 
   return (
     <>
-      <PageHead index="05 — ABOUT" title="소개" />
+      <PageHead index="04 — ABOUT" title="소개" />
       <div className="container editorial">
         <aside className="editorial__aside" data-reveal>
           <h2 style={{ fontSize: 'var(--fs-h2)' }}>{p.name}</h2>

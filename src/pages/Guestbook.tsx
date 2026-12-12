@@ -277,7 +277,7 @@ export function Guestbook() {
   return (
     <>
       <PageHead
-        index="06 — GUESTBOOK" title="방명록" className="page-head--guestbook"
+        index="05 — GUESTBOOK" title="방명록" className="page-head--guestbook"
         desc="편하게 한마디 남겨 주세요. 무엇을 쓸지 막막하다면 아래 질문에서 키워드를 골라 보세요. 고르지 않아도, 여러 개 골라도 괜찮아요."
         backdrop={entries && entries.length > 0 ? <ReviewWall entries={entries} /> : undefined}
       />
