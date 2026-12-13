@@ -1,11 +1,32 @@
-import { Fragment } from 'react'
+import { Fragment, useRef, useState, type ReactNode } from 'react'
 import type { BehindBlock, CastBlock, CreditsBlock, GalleryBlock, ListBlock, MediaRef, NoteBlock, StoryBlock, VideoBlock, WorkBlock } from '../data/types'
 import { toEmbedUrl } from '../lib/video'
 import { pad2 } from '../lib/format'
 import { asset } from '../lib/url'
 import { ClipScene } from './ClipScene'
 import { Gallery } from './Gallery'
+import { Lightbox } from './Lightbox'
 import { MediaFrame } from './MediaFrame'
+
+/** 손글씨(기획 의도·소감): 누르면 화면 가득 크게 펴서 읽는다 */
+function Zoomable({ media, children }: { media: MediaRef; children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const btn = useRef<HTMLButtonElement>(null)
+  return (
+    <>
+      <button ref={btn} type="button" className="zoomable" onClick={() => setOpen(true)}>
+        {children}
+        <span className="zoomable__hint">크게 보기 ⤢</span>
+      </button>
+      {open && (
+        <Lightbox
+          items={[media]} index={0} onChange={() => {}} read
+          onClose={() => { setOpen(false); requestAnimationFrame(() => btn.current?.focus()) }}
+        />
+      )}
+    </>
+  )
+}
 
 /** 블록 공통 머리: 작은 라벨 + 큰 제목(줄바꿈 유지) */
 function BlockHead({ label, heading, id }: { label: string; heading: string; id: string }) {
@@ -95,7 +116,7 @@ function Note({ b, id }: { b: NoteBlock; id: string }) {
       <BlockHead label={b.label} heading={b.heading} id={id} />
       {b.media && (
         <figure className="note__media" data-reveal>
-          <MediaFrame media={b.media} />
+          <Zoomable media={b.media}><MediaFrame media={b.media} /></Zoomable>
           {b.media.caption && <figcaption className="caption">{b.media.caption}</figcaption>}
         </figure>
       )}
@@ -164,7 +185,9 @@ function Behind({ b, id }: { b: BehindBlock; id: string }) {
             {p.still && who}
             {/* 가로로 긴 손글씨는 좁은 화면에서 글자가 작아지지 않게 옆으로 밀어 본다. 세로로 긴 편지는 화면 폭에 맞춰 전부 보인다 */}
             <div className={`behind__letter${p.letter.ratio < 1 ? ' behind__letter--tall' : ''}`} data-reveal tabIndex={0} role="group" aria-label={`${p.name}의 손글씨 소감`}>
-              <img src={asset(p.letter.src ?? '')} alt={p.letter.alt} loading="lazy" decoding="async" style={{ aspectRatio: String(p.letter.ratio) }} />
+              <Zoomable media={p.letter}>
+                <img src={asset(p.letter.src ?? '')} alt={p.letter.alt} loading="lazy" decoding="async" style={{ aspectRatio: String(p.letter.ratio) }} />
+              </Zoomable>
             </div>
             {p.sign && <img className="behind__sign" data-reveal src={asset(p.sign.src ?? '')} alt={p.sign.alt} loading="lazy" decoding="async" style={{ aspectRatio: String(p.sign.ratio) }} />}
           </div>

@@ -204,6 +204,22 @@ const G = 'gyeongchip'
 const gMaking = (n: number, alt: string) => film(G, `making-0${n}.jpg`, 1600, 900, alt)
 const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3회 HHSS 연합영화제 초청작', posterCover('gyeongchip', '경칩'), [
   {
+    type: 'behind',
+    label: 'Behind the Frame · 프레임 뒤에서',
+    heading: '더욱 돈독해진\n다섯 명',
+    people: [
+      {
+        name: '이윤아',
+        role: 'Lead Actor · 주연',
+        intro: '쌍용중 영화창작동아리 필름온에서 〈경칩〉의 주연을 맡았다. 주말 새벽 4시 반부터 점심까지 이어진 촬영을 지도교사와 김소율·최지우·이희성, 이렇게 다섯이서 함께 해냈다.',
+        letter: film(
+          G, 'behind-lee-yuna-letter.png', 1400, 1947,
+          '이윤아의 손글씨 소감 「작품 활동 하면서」 — 촬영 한 번 하고 끝날 때마다 맛있는 거 먹어서 좋았고, 주말에 새벽 4시 반부터 나와서 점심까지 촬영해서 정말 힘들었지만 그만큼 재밌고 많이 먹어서 좋았습니다. 동아리에는 사람이 정말 많았던 것 같은데 정작 촬영 같이 하는 사람들은 5명밖에 없어서 좀 힘들었지만, 그만큼 같이하는 5명(용학쌤, 김소율, 최지우, 이희성, 나)끼리는 더욱 돈독해진 것 같아 좋았습니다. 근데 용학 선생님이 밥이랑 간식 많이 사 주신 게 가장 기억에 많이 많이 남습니다. 필름온 같이 한 사람들 정말 고생했어요. 필름온 1기 사랑해! — 주연배우 이윤아 올림. 개구리·스누피·토끼·여자아이 그림과 하트가 곁들여 있다.',
+        ),
+      },
+    ],
+  },
+  {
     type: 'gallery',
     label: 'Making Film · 메이킹 필름',
     heading: '필름온의\n촬영 현장',
