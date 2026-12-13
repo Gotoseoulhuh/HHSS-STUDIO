@@ -14,6 +14,11 @@
   background: rgb(5 8 7 / .6); font-family: var(--font-ui); font-size: .8125rem; color: var(--text-strong);
 }
 .fest-pop__sound:hover, .fest-pop__sound[aria-pressed="true"] { border-color: var(--brand); color: var(--title); }
+.fest-pop__play {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; min-height: 44px; padding: 8px 20px; border-radius: 999px;
+  background: var(--brand); font-family: var(--font-ui); font-weight: 600; font-size: .9375rem; color: #fff; box-shadow: 0 6px 24px rgb(0 0 0 / .45);
+}
+.fest-pop__play:hover { filter: brightness(1.12); }
 .fest-pop__body { display: grid; justify-items: start; gap: 10px; padding: 22px 22px 24px; }
 .fest-pop__label { font-family: var(--font-ui); font-size: .75rem; letter-spacing: .2em; color: var(--text-dim); }
 .fest-pop__title { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 1.9rem); }

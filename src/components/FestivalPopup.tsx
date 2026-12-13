@@ -24,6 +24,7 @@ export function FestivalPopup() {
   const onFestivalPage = pathname.startsWith('/festival')
   const [open, setOpen] = useState(false)
   const [muted, setMuted] = useState(true)
+  const [playing, setPlaying] = useState(false)
   const ref = useRef<HTMLDialogElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -62,11 +63,20 @@ export function FestivalPopup() {
     }
   }, [open])
 
-  // 티저: 소리 끈 채로 시작(브라우저가 소리 있는 자동 재생을 막음). 단추로 소리 켜기
+  // 티저: 소리 끈 채로 직접 재생을 건다(autoPlay 속성만으로는 크롬 등에서 막히는 경우가 있음).
+  // 막히거나 '동작 줄이기' 설정이면 가운데 재생 단추가 남는다
+  useEffect(() => {
+    const v = videoRef.current
+    if (!open || !v) return
+    v.muted = true
+    v.defaultMuted = true
+    if (!reduceMotion()) v.play().catch(() => setPlaying(false))
+  }, [open])
   useEffect(() => {
     const v = videoRef.current
     if (v) v.muted = muted
-  }, [muted, open])
+  }, [muted])
+  const playTeaser = () => { videoRef.current?.play().catch(() => {}) }
 
   if (!open) return null
 
@@ -88,7 +98,6 @@ export function FestivalPopup() {
       <div className="fest-pop__panel">
         {festival.teaser?.src && canPlayTeaser() ? (
           <div className="fest-pop__cover fest-pop__cover--video">
-            {/* '동작 줄이기' 설정이면 자동 재생하지 않고 재생 단추를 보여 준다 */}
             <video
               ref={videoRef}
               src={asset(festival.teaser.src)}
@@ -98,13 +107,15 @@ export function FestivalPopup() {
               loop
               playsInline
               preload="auto"
-              autoPlay={!reduceMotion()}
-              controls={reduceMotion()}
+              onPlaying={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
             />
-            {!reduceMotion() && (
+            {playing ? (
               <button type="button" className="fest-pop__sound" aria-pressed={!muted} onClick={() => setMuted(!muted)}>
                 {muted ? '소리 켜기' : '소리 끄기'}
               </button>
+            ) : (
+              <button type="button" className="fest-pop__play" onClick={playTeaser}>▶ 티저 보기</button>
             )}
           </div>
         ) : cover?.src && (
