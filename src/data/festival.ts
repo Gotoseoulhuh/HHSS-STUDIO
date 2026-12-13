@@ -172,7 +172,8 @@ const AI_TAG: FestivalFilmPage = {
  * 자료가 오면 blocks를 AI_TAG처럼 채운다: 기획 의도(note) → 영화 보기(video) → 프레임 뒤에서(behind) → 크레딧(credits).
  * 대표 이미지는 가로 스틸컷을 받기 전까지 포스터를 흐리게 깐 그림.
  */
-const pending = (slug: string, title: string, team: string, release: string, cover: MediaRef, summary = `${team}에서 만든 학생단편영화`): FestivalFilmPage => ({
+/** more: 영화 보기 다음, 크레딧 앞에 넣을 블록 (메이킹 사진 등 먼저 받은 자료) */
+const pending = (slug: string, title: string, team: string, release: string, cover: MediaRef, more: WorkBlock[] = [], summary = `${team}에서 만든 학생단편영화`): FestivalFilmPage => ({
   slug,
   summary,
   cover,
@@ -186,6 +187,7 @@ const pending = (slug: string, title: string, team: string, release: string, cov
       paragraphs: ['지도교사의 기획 의도가 곧 이곳에 실립니다.'],
     },
     { type: 'video', label: 'Film · 영화 보기', heading: title, note: ONLINE_NOTE },
+    ...more,
     {
       type: 'credits',
       label: 'Credits · 크레딧',
@@ -198,7 +200,44 @@ const posterCover = (dir: string, title: string) => film(dir, 'cover.jpg', 1920,
 
 const NE_BEONJJAE = pending('ne-beonjjae-sagwa', '네 번째 사과', '용봉초 Ready, Action!', '제3회 HHSS 연합영화제 메인작', posterCover('ne-beonjjae-sagwa', '네 번째 사과'))
 const DANJAM = pending('danjam', '단잠', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('danjam', '단잠'))
-const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3회 HHSS 연합영화제 초청작', posterCover('gyeongchip', '경칩'))
+const G = 'gyeongchip'
+const gMaking = (n: number, alt: string) => film(G, `making-0${n}.jpg`, 1600, 900, alt)
+const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3회 HHSS 연합영화제 초청작', posterCover('gyeongchip', '경칩'), [
+  {
+    type: 'gallery',
+    label: 'Making Film · 메이킹 필름',
+    heading: '필름온의\n촬영 현장',
+    layout: 'pairs',
+    groups: [
+      // 단체 사진: 받으면 src에 'assets/festival/3rd/films/gyeongchip/making-group.jpg'처럼 넣고 ratio를 사진 비율로
+      { title: '함께한 사람들', note: '단체 사진은 곧 올라옵니다', items: [{ src: null, alt: '쌍용중 필름온 단체 사진 (곧 올라옵니다)', ratio: 16 / 9 }] },
+      {
+        title: '촬영 현장',
+        items: [
+          film(G, 'making-01.jpg', 1600, 903, '바닥에 놓인 판다 인형을 초록 모자를 쓴 학생이 삼각대 카메라로 낮게 찍고 있다'),
+          gMaking(2, '붉은 벽돌 벽 앞에서 마이크 붐대를 든 학생과 교복 입은 학생이 브이를 하고 서 있다'),
+          film(G, 'making-03.jpg', 1600, 903, '판다 인형을 든 학생과 촬영 장비를 든 제작진이 학교 마당을 걸어가는 뒷모습'),
+          gMaking(4, '교실에서 삼각대 카메라 곁에 모인 학생들과, 콘티를 들고 웃으며 서 있는 학생'),
+          gMaking(5, '교실 책상에 앉아 브이를 하는 출연 학생들'),
+          gMaking(6, '삼각대 카메라 옆에서 한 학생이 앉아 있는 배우에게 손을 뻗어 자세를 잡아 주는 장면'),
+        ],
+      },
+    ],
+  },
+  {
+    type: 'gallery',
+    label: 'Award · 2026.12.05',
+    heading: '제8회 충남학생단편영화제',
+    layout: 'pairs',
+    groups: [
+      {
+        title: '영화로 수놓은 상상의 별자리',
+        note: '2026. 12. 5.(토) · 충청남도교육청',
+        items: [film(G, 'award-01.jpg', 1600, 1200, '“제8회 충남학생단편영화제” 포토월 앞에서 상장을 들고 선 필름온 학생 넷과 지도교사')],
+      },
+    ],
+  },
+])
 const AEMAE = pending('aemae', '애매', '덕산고 휴넥트', '제3회 HHSS 연합영화제 초청작',
   film('aemae', 'cover.jpg', 1620, 1080, '카페 유리창 앞 계단에 대본을 들고 나란히 앉아 웃는 세 학생, 유리창 위에 커다란 제목 글씨 〈애매〉'))
 const GIMAKHIN = pending('gimakhin-dojeon', '기막힌 도전', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('gimakhin-dojeon', '기막힌 도전'))
