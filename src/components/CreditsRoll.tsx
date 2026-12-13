@@ -48,7 +48,8 @@ export function CreditsRoll({ block }: { block: CreditsBlock }) {
             <h2 className="credits-roll__title">{g.title}</h2>
             <dl>
               {g.rows.map((r) => (
-                <div key={r.role} className="credits-roll__row">
+                // 기관처럼 긴 이름이 여럿이면 줄이 넘어가도 어디까지가 한 곳인지 보이게 앞에 – 를 붙인다
+                <div key={r.role} className={`credits-roll__row${r.names.length > 1 && r.names.some((n) => n.length > 8) ? ' credits-roll__row--list' : ''}`}>
                   <dt>{r.role}</dt>
                   {r.names.map((n) => <dd key={n}>{n}</dd>)}
                 </div>

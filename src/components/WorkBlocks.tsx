@@ -248,7 +248,10 @@ function Credits({ b, id }: { b: CreditsBlock; id: string }) {
               {g.rows.map((r) => (
                 <div key={r.role} className="credits__row">
                   <dt>{r.role}</dt>
-                  <dd>{r.names.join(' · ')}</dd>
+                  {/* 기관처럼 긴 이름이 여럿이면 한 곳씩 줄을 나누고 앞에 – (오른쪽 엔딩 크레딧과 같게) */}
+                  {r.names.length > 1 && r.names.some((n) => n.length > 8)
+                    ? <dd><ul className="credits__items">{r.names.map((n) => <li key={n}>{n}</li>)}</ul></dd>
+                    : <dd>{r.names.join(' · ')}</dd>}
                 </div>
               ))}
             </dl>
