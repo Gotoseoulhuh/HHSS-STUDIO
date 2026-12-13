@@ -62,7 +62,8 @@ export function Lightbox({ items, index, onChange, onClose, read = false }: Prop
         <span className="meta" aria-live="polite">{items.length > 1 ? `${pad2(index + 1)} / ${pad2(items.length)}` : ''}</span>
         <button ref={closeRef} className="icon-btn" onClick={onClose}>닫기 ✕</button>
       </div>
-      <div className={`lightbox__stage${read ? ' lightbox__stage--read' : ''}`} key={index}>
+      {/* 손글씨 읽기는 한 번 더 누르면 닫힘 (끌어서 스크롤할 때는 닫히지 않게 누른 자리에서 뗐을 때만) */}
+      <div className={`lightbox__stage${read ? ' lightbox__stage--read' : ''}`} key={index} onClick={read ? onClose : undefined}>
         {/* 세로 사진도 화면 높이 안에 들어오도록 폭을 비율로 제한 (손글씨 읽기는 넓게 펴고 스크롤) */}
         <div style={{ width: read ? 'min(100%, 1100px)' : `min(100%, 1400px, calc((100dvh - 190px) * ${item.ratio}))` }}>
           <MediaFrame media={item} fit="contain" eager />
