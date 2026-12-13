@@ -324,6 +324,9 @@ export const festival = {
   online: ['오프라인 상영회를 넘어 우리들의 모든 이야기', 'BEYOND THE MOVIE 2027. 1. 19.', '1월 19일까지 이곳에서 온라인 상영'] as string[],
 
   /** 배너(이벤트창·페이지 머리) */
+  /** 이벤트창 맨 위에서 소리 없이 반복 재생하는 티저 영상 (16:9). 비워 두면 배너 그림이 나온다 */
+  // codec: 이 브라우저가 틀 수 있는지 확인할 때 쓰는 형식. H.264로 바꾸면 'video/mp4; codecs="avc1.640028"'
+  teaser: { src: `${DIR}/teaser.mp4`, alt: '제3회 HHSS 연합영화제 티저 영상', ratio: 16 / 9, codec: 'video/mp4; codecs="hvc1.1.6.L120.90"' } as (MediaRef & { codec?: string }) | null,
   banner: { src: `${DIR}/banner.jpg`, alt: '제3회 HHSS 연합영화제 Share Special. 특별함을 공유하다 — 2026. 12. 18.(금)–19.(토) 메가박스 내포', ratio: 1440 / 672 } as MediaRef,
   /** 아래쪽 '포스터·티켓' 구역에 나오는 인쇄물 */
   prints: [

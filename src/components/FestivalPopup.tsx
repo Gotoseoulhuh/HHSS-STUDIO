@@ -10,11 +10,22 @@ import { asset } from '../lib/url'
  * - 영화제 페이지(/festival)로 바로 들어온 사람에게는 띄우지 않음 (QR로 들어온 경우)
  * - '닫기'는 이번 방문 동안, '오늘 하루 보지 않기'는 오늘 하루 다시 뜨지 않음
  */
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+/** 티저 영상(HEVC)을 이 브라우저가 틀 수 있는지. 못 틀면 배너 그림을 보여 준다 */
+const canPlayTeaser = () => {
+  const t = festival.teaser
+  if (!t?.src) return false
+  const v = document.createElement('video')
+  return v.canPlayType(t.codec ?? 'video/mp4') !== ''
+}
+
 export function FestivalPopup() {
   const { pathname } = useLocation()
   const onFestivalPage = pathname.startsWith('/festival')
   const [open, setOpen] = useState(false)
+  const [muted, setMuted] = useState(true)
   const ref = useRef<HTMLDialogElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   // 띄울 조건이 되면, 인트로가 끝나기를 기다렸다가 연다
   useEffect(() => {
@@ -51,6 +62,12 @@ export function FestivalPopup() {
     }
   }, [open])
 
+  // 티저: 소리 끈 채로 시작(브라우저가 소리 있는 자동 재생을 막음). 단추로 소리 켜기
+  useEffect(() => {
+    const v = videoRef.current
+    if (v) v.muted = muted
+  }, [muted, open])
+
   if (!open) return null
 
   const films = listFestivalFilms()
@@ -69,7 +86,28 @@ export function FestivalPopup() {
       onClick={(e) => { if (e.target === e.currentTarget) close('session') }}
     >
       <div className="fest-pop__panel">
-        {cover?.src && (
+        {festival.teaser?.src && canPlayTeaser() ? (
+          <div className="fest-pop__cover fest-pop__cover--video">
+            {/* '동작 줄이기' 설정이면 자동 재생하지 않고 재생 단추를 보여 준다 */}
+            <video
+              ref={videoRef}
+              src={asset(festival.teaser.src)}
+              poster={cover?.src ? asset(cover.src) : undefined}
+              aria-label={festival.teaser.alt}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              autoPlay={!reduceMotion()}
+              controls={reduceMotion()}
+            />
+            {!reduceMotion() && (
+              <button type="button" className="fest-pop__sound" aria-pressed={!muted} onClick={() => setMuted(!muted)}>
+                {muted ? '소리 켜기' : '소리 끄기'}
+              </button>
+            )}
+          </div>
+        ) : cover?.src && (
           <div className="fest-pop__cover">
             <img src={asset(cover.src)} alt={cover.alt} />
           </div>
@@ -85,7 +123,7 @@ export function FestivalPopup() {
           {films.length > 0 && (
             <p className="fest-pop__films">상영작 {films.length}편 · {films.map((f) => `〈${f.title}〉`).join(' ')}</p>
           )}
-          <Link to="/festival" className="pill pill--solid fest-pop__go" viewTransition onClick={() => hidePopup('session')}>
+          <Link to="/festival" className="pill pill--solid fest-pop__go" autoFocus viewTransition onClick={() => hidePopup('session')}>
             상영작 보기 <span aria-hidden="true">→</span>
           </Link>
         </div>
