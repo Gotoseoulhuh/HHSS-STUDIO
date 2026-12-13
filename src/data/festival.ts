@@ -202,7 +202,7 @@ const NE_BEONJJAE = pending('ne-beonjjae-sagwa', '네 번째 사과', '용봉초
 const DANJAM = pending('danjam', '단잠', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('danjam', '단잠'))
 const G = 'gyeongchip'
 const gMaking = (n: number, alt: string) => film(G, `making-0${n}.jpg`, 1600, 900, alt)
-const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3회 HHSS 연합영화제 초청작', film(G, 'cover.jpg', 1920, 1100, '불 꺼진 학교 복도 끝 희미한 형광등을 등지고, 긴 머리의 교복 입은 학생이 겁먹은 얼굴로 뒤돌아본다'), [
+const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3회 HHSS 연합영화제 초청작', film(G, 'headline.jpg', 1920, 1100, '불 꺼진 학교 복도 끝 희미한 형광등을 등지고, 긴 머리의 교복 입은 학생이 겁먹은 얼굴로 뒤돌아본다'), [
   {
     type: 'behind',
     label: 'Behind the Frame · 프레임 뒤에서',
