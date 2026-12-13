@@ -13,7 +13,8 @@
 @media (orientation: portrait) { .scene__video { height: 50%; object-fit: cover; } }
 /* 장면 아래 설명: 크게 드러나지 않게 작게 */
 .scene__caption {
-  position: absolute; left: 0; right: 0; bottom: max(20px, 5vh); margin: 0; padding: 0 var(--gutter); opacity: 0; text-align: center;
-  font-family: var(--font-ui); font-size: .875rem; color: var(--text); text-shadow: 0 1px 6px rgb(0 0 0 / .8); pointer-events: none;
+  /* 아래쪽 고정 바(방문자 수·SNS)에 가리지 않게 그 위에. 영상 속 자막과 헷갈리지 않게 왼쪽 아래 구석에 */
+  position: absolute; left: 0; right: 0; bottom: calc(var(--footer-h, 64px) + 16px); margin: 0; padding: 0 var(--gutter); opacity: 0; text-align: left;
+  font-family: var(--font-ui); font-size: .875rem; color: var(--text-strong); text-shadow: 0 1px 6px rgb(0 0 0 / .8); pointer-events: none;
 }
-@media (orientation: portrait) { .scene__caption { bottom: auto; top: calc(75% + 14px); } }
+@media (orientation: portrait) { .scene__caption { bottom: auto; top: calc(75% + 14px); text-align: center; } }
