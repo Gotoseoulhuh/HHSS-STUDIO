@@ -19,6 +19,23 @@ const canPlayTeaser = () => {
   return v.canPlayType(t.codec ?? 'video/mp4') !== ''
 }
 
+/** 스피커 그림: 소리가 꺼져 있으면 사선 */
+function SpeakerIcon({ off }: { off: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none" />
+      {off ? (
+        <path d="M3 3l18 18" />
+      ) : (
+        <>
+          <path d="M15.5 9a4 4 0 0 1 0 6" />
+          <path d="M18 6.5a7.5 7.5 0 0 1 0 11" />
+        </>
+      )}
+    </svg>
+  )
+}
+
 export function FestivalPopup() {
   const { pathname } = useLocation()
   const onFestivalPage = pathname.startsWith('/festival')
@@ -77,6 +94,15 @@ export function FestivalPopup() {
     if (v) v.muted = muted
   }, [muted])
   const playTeaser = () => { videoRef.current?.play().catch(() => {}) }
+  /** 소리 켜기: 누른 순간 바로 켜고 재생을 이어 간다. 브라우저가 막으면 소리 끈 채로 계속 재생 */
+  const toggleSound = () => {
+    const v = videoRef.current
+    if (!v) return
+    const next = !muted
+    v.muted = next
+    setMuted(next)
+    v.play().catch(() => { v.muted = true; setMuted(true); v.play().catch(() => {}) })
+  }
 
   if (!open) return null
 
@@ -111,8 +137,8 @@ export function FestivalPopup() {
               onPause={() => setPlaying(false)}
             />
             {playing ? (
-              <button type="button" className="fest-pop__sound" aria-pressed={!muted} onClick={() => setMuted(!muted)}>
-                {muted ? '소리 켜기' : '소리 끄기'}
+              <button type="button" className="fest-pop__sound" aria-pressed={!muted} aria-label={muted ? '소리 켜기' : '소리 끄기'} onClick={toggleSound}>
+                <SpeakerIcon off={muted} />
               </button>
             ) : (
               <button type="button" className="fest-pop__play" onClick={playTeaser}>▶ 티저 보기</button>
