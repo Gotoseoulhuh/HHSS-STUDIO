@@ -325,8 +325,12 @@ export const festival = {
 
   /** 배너(이벤트창·페이지 머리) */
   /** 이벤트창 맨 위에서 소리 없이 반복 재생하는 티저 영상 (16:9). 비워 두면 배너 그림이 나온다 */
-  // codec: 이 브라우저가 틀 수 있는지 확인할 때 쓰는 형식. H.264로 바꾸면 'video/mp4; codecs="avc1.640028"'
-  teaser: { src: `${DIR}/teaser.mp4`, alt: '제3회 HHSS 연합영화제 티저 영상', ratio: 16 / 9, codec: 'video/mp4; codecs="hvc1.1.6.L120.90"' } as (MediaRef & { codec?: string }) | null,
+  // H.264(거의 모든 브라우저에서 재생) 1280×720, 첫 화면 바로 재생되게 정리한 파일. codec: 틀 수 있는지 확인할 때 쓰는 형식 · poster: 영상이 뜨기 전 그림
+  // 영상을 바꿀 때는 파일 이름도 바꿔야 브라우저에 남은 예전 영상이 안 보인다
+  teaser: {
+    src: `${DIR}/teaser-h264.mp4`, alt: '제3회 HHSS 연합영화제 티저 영상', ratio: 16 / 9,
+    codec: 'video/mp4; codecs="avc1.640028"', poster: `${DIR}/teaser-poster.jpg`,
+  } as (MediaRef & { codec?: string; poster?: string }) | null,
   banner: { src: `${DIR}/banner.jpg`, alt: '제3회 HHSS 연합영화제 Share Special. 특별함을 공유하다 — 2026. 12. 18.(금)–19.(토) 메가박스 내포', ratio: 1440 / 672 } as MediaRef,
   /** 아래쪽 '포스터·티켓' 구역에 나오는 인쇄물 */
   prints: [

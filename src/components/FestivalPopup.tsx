@@ -92,7 +92,7 @@ export function FestivalPopup() {
             <video
               ref={videoRef}
               src={asset(festival.teaser.src)}
-              poster={cover?.src ? asset(cover.src) : undefined}
+              poster={festival.teaser.poster ? asset(festival.teaser.poster) : cover?.src ? asset(cover.src) : undefined}
               aria-label={festival.teaser.alt}
               muted
               loop
