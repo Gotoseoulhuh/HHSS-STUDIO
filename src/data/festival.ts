@@ -172,15 +172,15 @@ const AI_TAG: FestivalFilmPage = {
  * 자료가 오면 blocks를 AI_TAG처럼 채운다: 기획 의도(note) → 영화 보기(video) → 프레임 뒤에서(behind) → 크레딧(credits).
  * 대표 이미지는 가로 스틸컷을 받기 전까지 포스터를 흐리게 깐 그림.
  */
-/** more: 영화 보기 다음, 크레딧 앞에 넣을 블록 (메이킹 사진 등 먼저 받은 자료) */
-const pending = (slug: string, title: string, team: string, release: string, cover: MediaRef, more: WorkBlock[] = [], summary = `${team}에서 만든 학생단편영화`): FestivalFilmPage => ({
+/** note: 받은 기획 의도(없으면 '곧 실립니다' 자리) · more: 영화 보기 다음, 크레딧 앞에 넣을 블록 (메이킹 사진 등 먼저 받은 자료) */
+const pending = (slug: string, title: string, team: string, release: string, cover: MediaRef, more: WorkBlock[] = [], note?: WorkBlock, summary = `${team}에서 만든 학생단편영화`): FestivalFilmPage => ({
   slug,
   summary,
   cover,
   release,
   credits: [`제작 ${team}`],
   blocks: [
-    {
+    note ?? {
       type: 'note',
       label: "Director's Note · 기획 의도",
       heading: `${title}`,
@@ -227,17 +227,32 @@ const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3�
   {
     type: 'gallery',
     label: 'Award · 2026.12.05',
-    heading: '제8회 충남학생단편영화제',
+    heading: '제8회 충남학생단편영화제\n우수상',
     layout: 'pairs',
     groups: [
       {
         title: '영화로 수놓은 상상의 별자리',
         note: '2026. 12. 5.(토) · 충청남도교육청',
-        items: [film(G, 'award-01.jpg', 1600, 1200, '“제8회 충남학생단편영화제” 포토월 앞에서 상장을 들고 선 필름온 학생 넷과 지도교사')],
+        items: [film(G, 'award-01.jpg', 1600, 1200, '“제8회 충남학생단편영화제” 포토월 앞에서 우수상 상장을 들고 선 필름온 학생 넷과 지도교사')],
       },
     ],
   },
-])
+], {
+  type: 'note',
+  label: "Director's Note · 기획 의도",
+  heading: '그 무심함이\n되돌아오는 이야기',
+  paragraphs: [
+    '안녕하세요. 천안쌍용중학교 영화창작동아리 필름온 지도교사 이용학입니다. 영화를 직접 제작에 참여해 학생들과 만들어 본 건 이번이 처음이었는데, 의외로 학생들의 솜씨가 좋아서 오히려 아이들에게 혼나 가며 배웠습니다. (특히, 김소율, 이희성)',
+    '여름 내내 고생하며 찍던 첫 영화가 무산됐을 때는 정말 속상했습니다. 모두 지도교사인 제 부족함 탓이었습니다.',
+    '「경칩」은 그 뒤 영화제 출품을 위해 2주 만에 찍은, 씬 6개의 짧은 영화입니다. 누구나 한 번쯤 아무 이유 없이 작은 생명을 해치고 그냥 지나친 적이 있을 겁니다. 이 영화는 그 무심함이 되돌아오는 이야기입니다. 익숙한 학교와 개구리 울음소리만으로 공포를 담아내고자 했습니다.',
+    '새벽 촬영도, 학원 시간을 미루고 남아 준 방과 후도, 친구들과의 주말도 포기하고 와 준 날도 모두 고맙습니다. 사비로 산 것들이 하나도 아깝지 않습니다. 「경칩」은 학생들과 찍은 저의 첫 작품이자 가장 아끼는 작품이 될 것 같습니다.',
+    '「경칩」을 함께 만든 희성, 소율, 윤아, 상현, 민성, 채린 그리고 최애캐 지우. 여름에 같이 고생한 솔, 현우, 머루, 함께 찍고 싶었지만 각자의 사정이 있던 은빈, 다연, 지영. 동아리가 잘 운영되도록 도와준 세진, 시후, 하랑, 승아, 서현, 진우, 지후. 정말 고마워 얘들아.',
+    '그리고 내년이 기대되는 우리 2학년 원샷원테이크 설아, 민서, 서아, 하율, 세현 그리고 유빈이~ 내년에도 잘 부탁해!',
+    '필름온 화이팅! 원샷원테이크도 화이팅!',
+  ],
+  signature: '2026 천안쌍용중 필름온 지도교사 이용학',
+  media: film(G, 'note-lee-yonghak-letter.png', 1400, 2020, '지도교사 이용학의 손글씨 기획 의도와 소감 — 맨 아래 웃는 개구리 그림과 서명'),
+})
 const AEMAE = pending('aemae', '애매', '덕산고 휴넥트', '제3회 HHSS 연합영화제 초청작',
   film('aemae', 'cover.jpg', 1620, 1080, '카페 유리창 앞 계단에 대본을 들고 나란히 앉아 웃는 세 학생, 유리창 위에 커다란 제목 글씨 〈애매〉'))
 const GIMAKHIN = pending('gimakhin-dojeon', '기막힌 도전', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('gimakhin-dojeon', '기막힌 도전'))
