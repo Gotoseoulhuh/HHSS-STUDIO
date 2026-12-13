@@ -23,9 +23,10 @@ const NEXT_RISE = 36 // 올라오는 거리(px)
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
-export function ClipScene({ src, poster, label }: { src: string; poster: string; label?: string }) {
+export function ClipScene({ src, poster, label, caption }: { src: string; poster: string; label?: string; caption?: string }) {
   const section = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  const cap = useRef<HTMLParagraphElement>(null)
   const [live, setLive] = useState(false)
 
   useEffect(() => {
@@ -66,6 +67,7 @@ export function ClipScene({ src, poster, label }: { src: string; poster: string;
       const fadeIn = clamp(enter * 1.6 - 0.3)
       const fadeOut = 1 - clamp(leave / OUT_END)
       v.style.opacity = String(fadeIn * fadeOut)
+      if (cap.current) cap.current.style.opacity = String(fadeIn * fadeOut)
       v.style.transform = `scale(${1 + ZOOM * (1 - enter)})`
 
       // 다음 블록: 흐린 상태에서 올라오며 선명해짐
@@ -120,6 +122,7 @@ export function ClipScene({ src, poster, label }: { src: string; poster: string;
     <div ref={section} className="scene--clip" role="img" aria-label={label ?? '영화의 한 장면'}>
       <div className="scene__pin">
         <video ref={video} className="scene__video" src={asset(src)} poster={asset(poster)} muted playsInline preload="none" disablePictureInPicture tabIndex={-1} />
+        {caption && <p ref={cap} className="scene__caption">{caption}</p>}
       </div>
     </div>
   )

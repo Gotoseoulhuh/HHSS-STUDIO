@@ -66,6 +66,18 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 .card__head { display: flex; align-items: baseline; gap: 14px; }
 .card__no { font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--text-dim); letter-spacing: .12em; min-width: 4ch; }
 .card__arrow { color: var(--title); opacity: 0; transform: translateX(-6px); transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out); }
+.card__media { position: relative; }
+/* 사진 위 '작품 소개 보기': 휴대폰(마우스 없음)은 늘 보이고, 마우스는 올리면 나타남 */
+.card__cta {
+  position: absolute; right: 12px; bottom: 12px; padding: 6px 14px; border-radius: 999px;
+  background: rgb(5 8 7 / .72); border: 1px solid rgb(255 255 255 / .25); backdrop-filter: blur(4px);
+  font-family: var(--font-ui); font-size: .875rem; font-weight: 600; color: var(--text-strong);
+  transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out);
+}
+@media (hover: hover) {
+  .card__cta { opacity: 0; transform: translateY(6px); }
+  .card a:hover .card__cta, .card a:focus-visible .card__cta { opacity: 1; transform: none; border-color: var(--brand); color: var(--title); }
+}
 .card__title { font-size: var(--fs-h2); color: var(--text); transition: color var(--dur-hover) var(--ease-out); }
 @media (hover: hover) {
   .card a:hover .frame > * { transform: scale(1.03); }
@@ -87,6 +99,7 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 .row-list h3 { font-size: 1.25rem; color: var(--text); transition: color var(--dur-hover) var(--ease-out); }
 .row-list a:hover h3, .row-list a:active h3 { color: var(--title); }
 .row-list .row-sub { grid-column: 2; }
+.row-list .row-right { grid-column: 2; white-space: nowrap; }
 @media (min-width: 768px) {
   .row-list a { grid-template-columns: 6ch 1fr 16ch; }
   .row-list .row-right { grid-column: 3; grid-row: 1; text-align: right; }
@@ -142,6 +155,9 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 .work-meta dd.hand { font-family: var(--font-ui); font-size: clamp(1rem, .95rem + .3vw, 1.125rem); line-height: 1.5; color: var(--text-strong); word-break: keep-all; }
 /* 첫 화면 제목 아래 한 줄 소개: 사진 위에서도 읽히게 크고 밝게 */
 .work-hero__text > .hand { font-size: clamp(1.15rem, 1rem + .8vw, 1.5rem); color: var(--text-strong); text-shadow: 0 1px 12px rgb(0 0 0 / .6); }
+/* 제목 위 작은 줄: 밝은 사진 위에서도 읽히게 밝은 하늘색 + 그림자 */
+.work-hero__text > .page-head__index, .work-hero__text > .meta { color: #A8DAF7; text-shadow: 0 1px 3px rgb(0 0 0 / .9), 0 0 14px rgb(0 0 0 / .75); }
+.work-hero__text > .meta { font-weight: 600; }
 
 /* 크레딧 블록 (엔딩 크레딧) */
 .credits { display: grid; gap: clamp(32px, 4vw, 56px); }

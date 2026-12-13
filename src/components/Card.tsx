@@ -18,6 +18,7 @@ export function Card({ to, index, title, sub, media }: Props) {
       <Link to={to} viewTransition>
         <div className="card__media">
           <MediaFrame media={media} />
+          <span className="card__cta" aria-hidden="true">작품 소개 보기 →</span>
         </div>
         <div className="card__head">
           <span className="card__no">{pad2(index + 1)}</span>

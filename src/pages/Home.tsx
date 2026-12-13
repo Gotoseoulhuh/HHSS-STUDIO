@@ -69,7 +69,10 @@ export function Home() {
             <h2 id="home-lead" data-reveal>대표 작품</h2>
           </div>
           <Link to={`/works/${lead.slug}`} viewTransition>
-            <MediaFrame media={lead.cover} />
+            <div className="card__media">
+              <MediaFrame media={lead.cover} />
+              <span className="card__cta" aria-hidden="true">작품 소개 보기 →</span>
+            </div>
             <div className="card__head">
               <span className="card__no">{pad2(1)}</span>
               <h3 className="card__title">{lead.title}</h3>

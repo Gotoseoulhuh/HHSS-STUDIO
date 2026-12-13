@@ -270,7 +270,7 @@ export function WorkBlocks({ blocks, title = '', cover }: { blocks: WorkBlock[];
         const id = `block-${i}`
         return (
           <Fragment key={i}>
-          {b.enter?.type === 'clip' && <ClipScene src={b.enter.src} poster={b.enter.poster} label={b.enter.label} />}
+          {b.enter?.type === 'clip' && <ClipScene src={b.enter.src} poster={b.enter.poster} label={b.enter.label} caption={b.enter.caption} />}
           <section className={`block block--${b.type}`} aria-labelledby={id} id={b.type === 'video' ? 'watch' : undefined}>
             {b.type === 'story' && <Story b={b} id={id} />}
             {b.type === 'cast' && <Cast b={b} id={id} />}

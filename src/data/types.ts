@@ -88,7 +88,8 @@ export interface BehindBlock {
  *  - { type: 'clip' }: 영화의 한 장면이 화면 가득 재생된 뒤 어두워짐 (components/ClipScene.tsx)
  *    src·poster는 public/ 기준 경로. 영상은 소리 없는 mp4, poster는 그 첫 장면 사진
  */
-export type BlockEnter = { type: 'clip'; src: string; poster: string; label?: string }
+/** caption: 영상 아래 작게 나오는 설명 (예: '〈크게 소리치며〉 중에서 — …') */
+export type BlockEnter = { type: 'clip'; src: string; poster: string; label?: string; caption?: string }
 /**
  * Film · 영화 보기 — 페이지 안에서 바로 재생하는 영상(유튜브 일부 공개 등).
  * url이 없으면 poster 위에 '곧 공개' 안내가 나온다. 이 블록이 있으면 첫 화면에 '▶ 영화 보기' 단추가 생긴다(주소 #watch).
