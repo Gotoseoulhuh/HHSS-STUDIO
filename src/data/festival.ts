@@ -172,8 +172,8 @@ const AI_TAG: FestivalFilmPage = {
  * 자료가 오면 blocks를 AI_TAG처럼 채운다: 기획 의도(note) → 영화 보기(video) → 프레임 뒤에서(behind) → 크레딧(credits).
  * 대표 이미지는 가로 스틸컷을 받기 전까지 포스터를 흐리게 깐 그림.
  */
-/** note: 받은 기획 의도(없으면 '곧 실립니다' 자리) · more: 영화 보기 다음, 크레딧 앞에 넣을 블록 (메이킹 사진 등 먼저 받은 자료) */
-const pending = (slug: string, title: string, team: string, release: string, cover: MediaRef, more: WorkBlock[] = [], note?: WorkBlock, summary = `${team}에서 만든 학생단편영화`): FestivalFilmPage => ({
+/** note: 받은 기획 의도(없으면 '곧 실립니다' 자리) · more: 영화 보기 다음, 크레딧 앞에 넣을 블록 (메이킹 사진 등 먼저 받은 자료) · credits: 받은 크레딧(없으면 팀 이름만) */
+const pending = (slug: string, title: string, team: string, release: string, cover: MediaRef, more: WorkBlock[] = [], note?: WorkBlock, credits?: WorkBlock, summary = `${team}에서 만든 학생단편영화`): FestivalFilmPage => ({
   slug,
   summary,
   cover,
@@ -188,7 +188,7 @@ const pending = (slug: string, title: string, team: string, release: string, cov
     },
     { type: 'video', label: 'Film · 영화 보기', heading: title, note: ONLINE_NOTE },
     ...more,
-    {
+    credits ?? {
       type: 'credits',
       label: 'Credits · 크레딧',
       heading: team,
@@ -268,6 +268,40 @@ const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3�
   ],
   signature: '2026 천안쌍용중 필름온 지도교사 이용학',
   media: film(G, 'note-lee-yonghak-letter.png', 1400, 2020, '지도교사 이용학의 손글씨 기획 의도와 소감 — 맨 아래 웃는 개구리 그림과 서명'),
+}, {
+  type: 'credits',
+  label: 'Credits · 크레딧',
+  heading: '필름온',
+  groups: [
+    {
+      title: 'Cast · 출연',
+      rows: [
+        { role: '주연', names: ['이윤아'] },
+        { role: '조연', names: ['최지우', '박채린'] },
+        { role: '단역', names: ['김머루', '김시후', '박진우', '우하랑', '임세진', '정승아', '최민정', '최지후'] },
+      ],
+    },
+    {
+      title: 'Crew · 제작',
+      rows: [
+        { role: '연출 · 각본', names: ['이희성'] },
+        { role: '연출팀', names: ['김소율', '최지우'] },
+        { role: '조연출', names: ['박솔'] },
+        { role: '촬영감독', names: ['김소율'] },
+        { role: '촬영팀', names: ['윤은빈', '이다연', '허지영', '임세진'] },
+        { role: '조명', names: ['김민성'] },
+        { role: '붐 오퍼레이터', names: ['정상현'] },
+        { role: '의상 지원', names: ['조서현'] },
+        { role: '지도교사', names: ['이용학'] },
+      ],
+    },
+    {
+      title: 'Support · 제작 지원',
+      rows: [
+        { role: '제작 지원', names: ['충청남도교육청 초등특수교육과', '천안쌍용중학교', '내포초등학교 허상경 (충남영화교육연구회 부회장)'] },
+      ],
+    },
+  ],
 })
 const AEMAE = pending('aemae', '애매', '덕산고 휴넥트', '제3회 HHSS 연합영화제 초청작',
   film('aemae', 'cover.jpg', 1620, 1080, '카페 유리창 앞 계단에 대본을 들고 나란히 앉아 웃는 세 학생, 유리창 위에 커다란 제목 글씨 〈애매〉'))
