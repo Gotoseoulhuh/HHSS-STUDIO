@@ -134,6 +134,29 @@ const AI_TAG: FestivalFilmPage = {
       ],
     },
     {
+      type: 'gallery',
+      label: 'Making Film · 메이킹 필름',
+      heading: 'SCENE흥스틸러의\n촬영 현장',
+      layout: 'pairs',
+      groups: [
+        {
+          title: '함께한 사람들',
+          items: [film(A, 'making-group.jpg', 1600, 900, '슬레이트를 든 사람 곁에 모여 장난스럽게 포즈를 취한 SCENE흥스틸러 부원들의 단체 사진')],
+        },
+        {
+          title: '촬영 현장',
+          items: [
+            film(A, 'making-01.jpg', 1600, 900, '대본을 얼굴 앞에 들고 함께 대사를 맞춰 보는 부원들'),
+            film(A, 'making-02.jpg', 1600, 900, '태블릿 앞에 앉은 배우 옆에서 슬레이트를 치려는 부원들'),
+            film(A, 'making-03.jpg', 1600, 900, '재판정으로 꾸민 교실에서 붐 마이크를 들고 위치를 잡는 부원과 대본을 읽는 배우들'),
+            film(A, 'making-04.jpg', 1600, 900, '붉은 조명을 들어 올린 스태프와 슬레이트를 든 부원, 그 앞에 선 배우'),
+            film(A, 'making-05.jpg', 1600, 900, 'AI 판사 로봇이 놓인 재판정 세트에서 슬레이트를 치는 부원과 방청석의 배우들'),
+            film(A, 'making-06.jpg', 1600, 900, '수학자 그림이 붙은 교실에서 삼각대 카메라로 태블릿을 보는 배우들을 찍는 촬영 현장'),
+          ],
+        },
+      ],
+    },
+    {
       type: 'credits',
       label: 'Credits · 크레딧',
       heading: 'SCENE흥스틸러',
