@@ -199,7 +199,31 @@ const pending = (slug: string, title: string, team: string, release: string, cov
 const posterCover = (dir: string, title: string) => film(dir, 'cover.jpg', 1920, 800, `〈${title}〉 포스터`)
 
 const NE_BEONJJAE = pending('ne-beonjjae-sagwa', '네 번째 사과', '용봉초 Ready, Action!', '제3회 HHSS 연합영화제 메인작', posterCover('ne-beonjjae-sagwa', '네 번째 사과'))
-const DANJAM = pending('danjam', '단잠', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('danjam', '단잠'))
+const DANJAM = pending('danjam', '단잠', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('danjam', '단잠'), [], undefined, {
+  type: 'credits',
+  label: 'Credits · 크레딧',
+  heading: '한울빛',
+  groups: [
+    {
+      title: 'Cast · 출연',
+      rows: [
+        { role: '출연', names: ['김지유', '정대원', '이루나', '김다운', '강솔', '이지율', '김지원', '공채연'] },
+      ],
+    },
+    {
+      title: 'Crew · 제작',
+      rows: [
+        { role: '감독', names: ['권오현'] },
+        { role: '촬영', names: ['정대원', '최정환', '심정우'] },
+        { role: '조명', names: ['허찬경', '박이솔', '차수혁', '심정우'] },
+        { role: '음향', names: ['이루나', '송준호', '김지원', '허찬경'] },
+        { role: '미술', names: ['강솔', '공채연', '김다운'] },
+        { role: '메이킹 필름', names: ['이지율'] },
+        { role: '제작', names: ['영상제작단 한울빛'] },
+      ],
+    },
+  ],
+})
 const G = 'gyeongchip'
 const gMaking = (n: number, alt: string) => film(G, `making-0${n}.jpg`, 1600, 900, alt)
 const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3회 HHSS 연합영화제 초청작', film(G, 'headline.jpg', 1920, 1100, '불 꺼진 학교 복도 끝 희미한 형광등을 등지고, 긴 머리의 교복 입은 학생이 겁먹은 얼굴로 뒤돌아본다'), [
@@ -225,8 +249,10 @@ const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3�
     heading: '필름온의\n촬영 현장',
     layout: 'pairs',
     groups: [
-      // 단체 사진: 받으면 src에 'assets/festival/3rd/films/gyeongchip/making-group.jpg'처럼 넣고 ratio를 사진 비율로
-      { title: '함께한 사람들', note: '단체 사진은 곧 올라옵니다', items: [{ src: null, alt: '쌍용중 필름온 단체 사진 (곧 올라옵니다)', ratio: 16 / 9 }] },
+      {
+        title: '함께한 사람들',
+        items: [film(G, 'making-group.jpg', 1600, 898, '학교 복도에서 슬레이트와 붐 마이크를 든 필름온 학생들과 지도교사가 브이를 하며 찍은 단체 사진')],
+      },
       {
         title: '촬영 현장',
         items: [
@@ -305,7 +331,34 @@ const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3�
 })
 const AEMAE = pending('aemae', '애매', '덕산고 휴넥트', '제3회 HHSS 연합영화제 초청작',
   film('aemae', 'cover.jpg', 1620, 1080, '카페 유리창 앞 계단에 대본을 들고 나란히 앉아 웃는 세 학생, 유리창 위에 커다란 제목 글씨 〈애매〉'))
-const GIMAKHIN = pending('gimakhin-dojeon', '기막힌 도전', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('gimakhin-dojeon', '기막힌 도전'))
+const GIMAKHIN = pending('gimakhin-dojeon', '기막힌 도전', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('gimakhin-dojeon', '기막힌 도전'), [], undefined, {
+  type: 'credits',
+  label: 'Credits · 크레딧',
+  heading: '한울빛',
+  groups: [
+    {
+      title: 'Cast · 출연',
+      rows: [
+        { role: '출연', names: ['차수혁', '심정우', '최정환', '박이솔', '김지원', '공채연'] },
+        { role: '명품 조연', names: ['영상제작단 한울빛 일동'] },
+      ],
+    },
+    {
+      title: 'Crew · 제작',
+      rows: [
+        { role: '제작 지도 · 감독', names: ['권오현'] },
+        { role: '촬영', names: ['정대원', '최정환'] },
+        { role: '조명', names: ['송준호', '허찬경', '박이솔'] },
+        { role: '음향', names: ['이루나', '허찬경'] },
+        { role: '미술', names: ['이지율'] },
+        { role: '분장', names: ['강솔', '김다은'] },
+        { role: '연기 지도', names: ['김다은', '김지유'] },
+        { role: '메이킹 필름', names: ['공채연', '김지유'] },
+        { role: '제작', names: ['영상제작단 한울빛'] },
+      ],
+    },
+  ],
+})
 
 export const festival = {
   name: '제3회 HHSS 연합영화제',
