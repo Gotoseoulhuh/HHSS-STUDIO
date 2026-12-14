@@ -221,7 +221,7 @@ const pending = (slug: string, title: string, team: string, release: string, cov
 })
 const posterCover = (dir: string, title: string) => film(dir, 'cover.jpg', 1920, 800, `〈${title}〉 포스터`)
 
-const NE_BEONJJAE = pending('ne-beonjjae-sagwa', '네 번째 사과', '용봉초 Ready, Action!', '제3회 HHSS 연합영화제 메인작', posterCover('ne-beonjjae-sagwa', '네 번째 사과'))
+const NE_BEONJJAE = pending('ne-beonjjae-sagwa', '네 번째 사과', '용봉초 Ready, Action!', '제3회 HHSS 연합영화제 메인작', film('ne-beonjjae-sagwa', 'headline.jpg', 1920, 800, '〈네 번째 사과〉 포스터'))
 const DANJAM = pending('danjam', '단잠', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('danjam', '단잠'), [], undefined, {
   type: 'credits',
   label: 'Credits · 크레딧',
@@ -423,7 +423,7 @@ export const festival = {
     { title: 'AI 재판 TAG 배틀', role: '개막작 · 초청작', team: '신흥초 SCENE흥스틸러', poster: poster('ai-jaepan-tag-battle', 'AI 재판 TAG 배틀', 900 / 1265),
       page: AI_TAG },
     { slug: 'take-your-mark', title: 'TAKE YOUR MARK', role: '메인작', team: '천안시 체육회 수영단 · 2025 내포스튜디오', poster: poster('take-your-mark', 'TAKE YOUR MARK') },
-    { title: '네 번째 사과', role: '메인작', team: '용봉초 Ready, Action!', poster: poster('ne-beonjjae-sagwa', '네 번째 사과', CROP), page: NE_BEONJJAE },
+    { title: '네 번째 사과', role: '메인작', team: '용봉초 Ready, Action!', poster: poster('ne-beonjjae-sagwa-final', '네 번째 사과'), page: NE_BEONJJAE },
     { title: '단잠', role: '메인작', team: '한울초 한울빛', poster: poster('danjam', '단잠'), page: DANJAM },
     { title: '경칩', role: '초청작', team: '쌍용중 필름온', poster: poster('gyeongchip', '경칩'), page: GYEONGCHIP },
     { title: '애매', role: '초청작', team: '덕산고 휴넥트', poster: poster('aemae', '애매', CROP), page: AEMAE },
