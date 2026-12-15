@@ -221,7 +221,34 @@ const pending = (slug: string, title: string, team: string, release: string, cov
 })
 const posterCover = (dir: string, title: string) => film(dir, 'cover.jpg', 1920, 800, `〈${title}〉 포스터`)
 
-const NE_BEONJJAE = pending('ne-beonjjae-sagwa', '네 번째 사과', '용봉초 Ready, Action!', '제3회 HHSS 연합영화제 메인작', film('ne-beonjjae-sagwa', 'headline.jpg', 1920, 800, '〈네 번째 사과〉 포스터'))
+const N = 'ne-beonjjae-sagwa'
+const NE_BEONJJAE = pending(N, '네 번째 사과', '용봉초 Ready, Action!', '제3회 HHSS 연합영화제 메인작', film(N, 'headline.jpg', 1920, 800, '〈네 번째 사과〉 포스터'), [
+  {
+    type: 'gallery',
+    label: 'Making Film · 메이킹 필름',
+    heading: 'Ready, Action!의\n촬영 현장',
+    layout: 'pairs',
+    groups: [
+      {
+        title: '함께한 사람들',
+        items: [film(N, 'making-group.jpg', 1600, 900, '은행잎이 깔린 놀이터 정글짐에 올라 저마다 포즈를 취한 Ready, Action! 부원들의 단체 사진')],
+      },
+      {
+        title: '촬영 현장',
+        items: [
+          film(N, 'making-01.jpg', 1600, 900, '교실 책상에 앉아 대본을 읽는 부원들'),
+          film(N, 'making-02.jpg', 1600, 1200, '태극기 걸린 교실 칠판 앞에서 두 손을 내밀며 함께 포즈를 취한 부원들과 선생님'),
+          film(N, 'making-03.jpg', 1600, 1200, '삼각대 카메라를 가운데 두고 헤드셋을 쓴 채 브이를 하는 부원들'),
+          film(N, 'making-04.jpg', 1600, 1200, '교실에서 어깨동무를 하고 웃는 두 배우'),
+          film(N, 'making-05.jpg', 1600, 1200, '카메라 모니터 너머로 책상에 앉은 배우들의 장면을 지켜보는 촬영 현장'),
+          film(N, 'making-06.jpg', 1600, 1200, '비 오는 날 우산으로 카메라를 가리고 거리 장면을 찍는 제작진'),
+          film(N, 'making-07.jpg', 1600, 1200, '학교 복도 바닥에 둘러앉아 카메라와 함께 쉬어 가는 제작진과 배우들'),
+          film(N, 'making-08.jpg', 1600, 900, '교실 화면에 띄운 대본을 보며 대사를 맞춰 보는 부원들'),
+        ],
+      },
+    ],
+  },
+])
 const DANJAM = pending('danjam', '단잠', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('danjam', '단잠'), [], undefined, {
   type: 'credits',
   label: 'Credits · 크레딧',
