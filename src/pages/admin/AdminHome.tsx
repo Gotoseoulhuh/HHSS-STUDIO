@@ -6,8 +6,9 @@ import {
 } from '../../lib/guestbook'
 
 const PASS_KEY = 'hhss-gb-admin' // 이 탭을 닫으면 사라짐(sessionStorage)
-const STATUS_LABEL: Record<GuestStatus, string> = { pending: '확인 전', approved: '실명 공개', hidden: '숨김' }
+const STATUS_LABEL: Record<GuestStatus, string> = { held: '확인 대기', pending: '확인 전', approved: '실명 공개', hidden: '숨김' }
 const FILTERS: { key: GuestStatus | 'all'; label: string }[] = [
+  { key: 'held', label: '확인 대기' },
   { key: 'pending', label: '확인 전' },
   { key: 'approved', label: '실명 공개' },
   { key: 'hidden', label: '숨김' },
@@ -20,7 +21,7 @@ function GuestbookAdmin() {
   const [input, setInput] = useState('')
   const [rows, setRows] = useState<AdminEntry[] | null>(null)
   const [error, setError] = useState('')
-  const [filter, setFilter] = useState<GuestStatus | 'all'>('pending')
+  const [filter, setFilter] = useState<GuestStatus | 'all'>('held')
   const [busy, setBusy] = useState<number | null>(null)
 
   const load = async (p: string) => {
@@ -92,6 +93,7 @@ function GuestbookAdmin() {
                 <span className="meta">지금 보이는 이름: {e.status === 'approved' ? e.name : maskName(e.name)}</span>
                 {e.role && <span className="meta">{e.role}</span>}
                 <span className={`gb-status gb-status--${e.status}`}>{STATUS_LABEL[e.status]}</span>
+                {e.held_reason && <span className="meta gb-held-reason">걸린 까닭 · {e.held_reason}</span>}
                 <span className="meta gb-entry__date">{formatDate(e.created_at)}</span>
               </div>
               {(e.favorites.length > 0 || e.feelings.length > 0) && (
@@ -104,7 +106,7 @@ function GuestbookAdmin() {
               <div className="gb-admin__actions">
                 {(['approved', 'pending', 'hidden'] as GuestStatus[]).filter((s) => s !== e.status).map((s) => (
                   <button key={s} type="button" className="gb-chip" disabled={busy === e.id} onClick={() => setStatus(e.id, s)}>
-                    {s === 'approved' ? '실명 공개' : s === 'pending' ? '다시 가리기' : '숨기기'}
+                    {s === 'approved' ? '실명 공개' : s === 'pending' ? (e.status === 'held' ? '올리기(이름 가림)' : '다시 가리기') : '숨기기'}
                   </button>
                 ))}
               </div>
@@ -131,7 +133,10 @@ export function AdminHome() {
       <span className="page-head__index">ADMIN</span>
       <h1>관리자</h1>
       <h2 style={{ fontSize: 'var(--fs-h2)', marginTop: 24 }}>방명록 확인</h2>
-      <p className="gb-help">확인 전 글은 이름 가운데가 *로 보여요. 확인하고 ‘실명 공개’를 누르면 실명으로 바뀌어요.</p>
+      <p className="gb-help">
+        금지어·전화번호·이메일·링크가 들어간 글은 자동으로 ‘확인 대기’에 들어가 방명록에 보이지 않아요. 읽어 보고 ‘올리기’나 ‘숨기기’를 눌러 주세요.
+        확인 전 글은 이름 가운데가 *로 보이고, ‘실명 공개’를 누르면 실명으로 바뀌어요.
+      </p>
       <GuestbookAdmin />
     </section>
   )

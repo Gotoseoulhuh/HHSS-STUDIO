@@ -18,9 +18,12 @@ export interface GuestEntry {
   body: string
 }
 
-export type GuestStatus = 'pending' | 'approved' | 'hidden'
+/** held: 금지어·전화번호·링크 등이 들어가 자동으로 '확인 대기'에 들어간 글 (공개 목록에 안 나옴) */
+export type GuestStatus = 'pending' | 'approved' | 'hidden' | 'held'
 export interface AdminEntry extends Omit<GuestEntry, 'verified'> {
   status: GuestStatus
+  /** 확인 대기에 들어간 까닭 (예: '금지어: …', '전화번호') */
+  held_reason?: string | null
 }
 
 export interface GuestDraft {
@@ -60,10 +63,13 @@ async function rpc<T>(name: string, args: Record<string, unknown> = {}): Promise
 
 export const listGuestbook = () => rpc<GuestEntry[]>('guestbook_list')
 
-export const writeGuestbook = (d: GuestDraft) =>
-  rpc<number>('guestbook_write', {
+/** 글 남기기. held: 자동 거르기에 걸려 확인 뒤에 올라가는 글인지 (서버가 예전 버전이면 숫자만 돌아옴) */
+export async function writeGuestbook(d: GuestDraft): Promise<{ id: number; held: boolean }> {
+  const r = await rpc<number | { id: number; held: boolean }>('guestbook_write', {
     p_name: d.name, p_role: d.role, p_favorites: d.favorites, p_feelings: d.feelings, p_body: d.body,
   })
+  return typeof r === 'number' ? { id: r, held: false } : r
+}
 
 export async function adminListGuestbook(pass: string): Promise<AdminEntry[]> {
   const r = await rpc<{ error?: string; rows?: AdminEntry[] }>('guestbook_admin_list', { p_pass: pass })

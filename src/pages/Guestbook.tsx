@@ -259,10 +259,15 @@ export function Guestbook() {
     setSending(true)
     setNotice(null)
     try {
-      const id = await writeGuestbook({ name: name.trim(), role, favorites, feelings, body: body.trim() })
+      const { id, held } = await writeGuestbook({ name: name.trim(), role, favorites, feelings, body: body.trim() })
       setRole(null); setFavorites([]); setFeelings([]); setBody(''); setName('')
-      setNotice({ ok: true, text: '고마워요! 남겨 주신 글이 올라갔어요. 이름은 확인한 뒤에 실명으로 바뀌어요.' })
-      reload(id)
+      setNotice({
+        ok: true,
+        text: held
+          ? '고마워요! 남겨 주신 글은 확인한 뒤에 올라가요.'
+          : '고마워요! 남겨 주신 글이 올라갔어요. 이름은 확인한 뒤에 실명으로 바뀌어요.',
+      })
+      reload(held ? undefined : id)
     } catch (err) {
       setNotice({ ok: false, text: messageOf((err as Error).message) })
     } finally {

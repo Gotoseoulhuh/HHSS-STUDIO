@@ -142,3 +142,5 @@
 .gb-status { font-family: var(--font-ui); font-size: .8125rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-dim); }
 .gb-status--approved { color: var(--title); border-color: color-mix(in srgb, var(--title) 40%, transparent); }
 .gb-status--hidden { text-decoration: line-through; }
+.gb-status--held { color: #F2B36B; border-color: color-mix(in srgb, #F2B36B 45%, transparent); }
+.gb-held-reason { color: #F2B36B; }
