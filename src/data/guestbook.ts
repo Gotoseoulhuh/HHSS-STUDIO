@@ -5,6 +5,7 @@
 import { festival } from './festival'
 import { listAlbums, listConcepts, listWorks } from '../lib/content'
 import { isFestivalSeason } from '../lib/festival'
+import { SHOW } from '../lib/nav'
 
 /** 한마디 아래에 놓이는 질문 세 개 (옆 버튼을 눌러야 키워드가 펼쳐짐) */
 export const GUEST_QUESTIONS = {
@@ -23,8 +24,9 @@ export function favoriteGroups(): FavoriteGroup[] {
   return [
     { label: `${festival.name.replace('HHSS ', '')} 상영작`, items: fest },
     { label: '작품', items: listWorks().map((w) => `〈${w.title}〉`).filter((t) => !fest.includes(t)) },
-    { label: '영화 개념', items: listConcepts().map((c) => c.nameKo) },
-    { label: '사진', items: listAlbums().map((a) => a.title) },
+    // 숨긴 메뉴(글·사진)의 키워드는 빼 둔다
+    { label: '영화 개념', items: SHOW.journal ? listConcepts().map((c) => c.nameKo) : [] },
+    { label: '사진', items: SHOW.photography ? listAlbums().map((a) => a.title) : [] },
     { label: '그 밖에', items: ['인트로 영상', '소개·필모그래피', '사이트 디자인'] },
   ].filter((g) => g.items.length > 0)
 }

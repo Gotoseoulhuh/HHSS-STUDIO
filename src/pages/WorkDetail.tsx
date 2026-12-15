@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { WorkArticle } from '../components/WorkArticle'
 import { listAlbums, getWork, listWorks } from '../lib/content'
 import { NotFound } from './NotFound'
+import { SHOW } from '../lib/nav'
 
 export function WorkDetail() {
   const { slug = '' } = useParams()
@@ -11,7 +12,7 @@ export function WorkDetail() {
   const all = listWorks()
   const idx = all.findIndex((w) => w.slug === work.slug)
   const next = all[(idx + 1) % all.length]
-  const album = listAlbums().find((a) => a.workSlug === work.slug)
+  const album = SHOW.photography ? listAlbums().find((a) => a.workSlug === work.slug) : undefined
 
   return (
     <WorkArticle

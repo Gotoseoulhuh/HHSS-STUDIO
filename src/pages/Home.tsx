@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { SHOW } from '../lib/nav'
 import { Card } from '../components/Card'
 import { MediaFrame } from '../components/MediaFrame'
 import { getRecords, getSettings, listFeaturedWorks, listPosts } from '../lib/content'
@@ -36,7 +37,7 @@ export function Home() {
               <Link to="/festival" className="pill pill--solid" viewTransition>{festival.name} <span aria-hidden="true">→</span></Link>
             )}
             <Link to="/works" className="pill pill--solid" viewTransition>작품 보기 <span aria-hidden="true">→</span></Link>
-            <Link to="/photography" className="pill pill--solid" viewTransition>촬영 기록 <span aria-hidden="true">→</span></Link>
+            {SHOW.photography && <Link to="/photography" className="pill pill--solid" viewTransition>촬영 기록 <span aria-hidden="true">→</span></Link>}
             <Link to="/about" className="pill" viewTransition>소개 <span aria-hidden="true">→</span></Link>
             {settings.social.youtube && (
               <a href={settings.social.youtube} className="pill" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
@@ -98,7 +99,7 @@ export function Home() {
         </section>
       )}
 
-      {posts.length > 0 && (
+      {SHOW.journal && posts.length > 0 && (
         <section className="section container" aria-labelledby="home-posts">
           <hr className="rule" data-reveal />
           <div className="section__head">
