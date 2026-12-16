@@ -120,7 +120,8 @@ function Note({ b, id }: { b: NoteBlock; id: string }) {
           {b.media.caption && <figcaption className="caption">{b.media.caption}</figcaption>}
         </figure>
       )}
-      <div className="prose prose--note hand">
+      {/* 손글씨 그림이 없으면 그 자리까지 글이 넓게 (넓은 화면은 두 단) */}
+      <div className={`prose prose--note hand${b.media ? '' : ' prose--note-wide'}`}>
         {b.paragraphs.map((p, i) => <p key={i} data-reveal>{p}</p>)}
         {b.signature && <p className="signature meta" data-reveal>{b.signature}</p>}
       </div>

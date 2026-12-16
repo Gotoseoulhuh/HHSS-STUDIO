@@ -213,6 +213,7 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 
 /* 연출의 말 */
 .prose--note { max-width: 40ch; }
+.prose--note-wide { max-width: 62ch; }
 /* 옮겨 적은 기획 의도·소감 소개: 어두운 바탕에서 또렷하게 흰색 계열로 */
 .prose--note, .behind .prose { color: var(--text-strong); }
 .prose--note .signature { color: var(--text); }
@@ -234,6 +235,9 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
   .block--note .block__head { grid-column: 1 / -1; }
   .block--note .note__media { grid-column: 1; position: sticky; top: calc(var(--header-h) + 32px); }
   .block--note .prose--note { grid-column: 2; grid-row: 2; }
+  .block--note .prose--note-wide { grid-column: 1 / -1; max-width: none; columns: 2; column-gap: 64px; }
+  .block--note .prose--note-wide p { break-inside: avoid; }
+  .block--note .prose--note-wide p:first-child { margin-top: 0; }
 }
 
 /* 감사 목록 */
