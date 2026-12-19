@@ -468,7 +468,43 @@ const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3�
   ],
 })
 const AEMAE = pending('aemae', '애매', '덕산고 휴넥트', '제3회 HHSS 연합영화제 초청작',
-  film('aemae', 'cover.jpg', 1620, 1080, '카페 유리창 앞 계단에 대본을 들고 나란히 앉아 웃는 세 학생, 유리창 위에 커다란 제목 글씨 〈애매〉'))
+  film('aemae', 'cover.jpg', 1620, 1080, '카페 유리창 앞 계단에 대본을 들고 나란히 앉아 웃는 세 학생, 유리창 위에 커다란 제목 글씨 〈애매〉'), [], undefined, {
+  type: 'credits',
+  label: 'Credits · 크레딧',
+  heading: '휴넥트',
+  groups: [
+    {
+      title: 'Cast · 출연',
+      rows: [
+        { role: '주연', names: ['김소윤'] },
+        { role: '빌런', names: ['최기희'] },
+        { role: '화가', names: ['용현승'] },
+      ],
+    },
+    {
+      title: 'Crew · 제작',
+      rows: [
+        { role: '감독', names: ['이가연'] },
+        { role: '조감독', names: ['이기석'] },
+        { role: '각본', names: ['이시우'] },
+        { role: '연출', names: ['유준원', '박준수(1학년)', '박지우'] },
+        { role: '촬영', names: ['박준수(2학년)', '이서율', '최지효'] },
+        { role: '음향', names: ['이솜결'] },
+        { role: '미술', names: ['정다은', '이진영'] },
+        { role: '편집', names: ['채정환', '이기석', '윤금서'] },
+        { role: '메이킹 필름', names: ['이기석', '채정환'] },
+        { role: '동아리 담당', names: ['박나성 선생님'] },
+      ],
+    },
+    {
+      title: 'Support · 지원',
+      rows: [
+        { role: '장소 지원', names: ['HI, MATE (카페)', '이기석 가족 (주인공 방)'] },
+        { role: '제작 지원', names: ['허상경 · 신동원 · 이용학 (충남교육청 영화교육 연구회)'] },
+      ],
+    },
+  ],
+})
 const GIMAKHIN = pending('gimakhin-dojeon', '기막힌 도전', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', film('gimakhin-dojeon', 'headline.jpg', 1315, 540, '노을 진 저녁, 철조망 너머 아파트 숲을 향해 손을 뻗은 두 아이의 뒷모습'), [
   {
     type: 'behind',
