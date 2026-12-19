@@ -185,7 +185,7 @@ function Behind({ b, id }: { b: BehindBlock; id: string }) {
           <div className="behind__body">
             {p.still && who}
             {/* 가로로 긴 손글씨는 좁은 화면에서 글자가 작아지지 않게 옆으로 밀어 본다. 세로로 긴 편지는 화면 폭에 맞춰 전부 보인다 */}
-            <div className={`behind__letter${p.letter.ratio < 1 ? ' behind__letter--tall' : ''}`} data-reveal tabIndex={0} role="group" aria-label={`${p.name}의 손글씨 소감`}>
+            <div className={`behind__letter${p.letter.ratio < 1 ? ' behind__letter--tall' : ''}${/\.jpe?g$/i.test(p.letter.src ?? '') ? ' behind__letter--page' : ''}`} data-reveal tabIndex={0} role="group" aria-label={`${p.name}의 손글씨 소감`}>
               <Zoomable media={p.letter}>
                 <img src={asset(p.letter.src ?? '')} alt={p.letter.alt} loading="lazy" decoding="async" style={{ aspectRatio: String(p.letter.ratio) }} />
               </Zoomable>
