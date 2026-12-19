@@ -76,6 +76,7 @@ export const works: Work[] = [
     release: '2026년 가을 공개',
     genre: '퓨전 사극',
     runtime: '16분 14초',
+    videoUrl: 'https://youtu.be/wdmHnLYehTU',
     credits: ['연출 허상경', '제작 내포스튜디오'],
     roles: ['연출'],
     blocks: [

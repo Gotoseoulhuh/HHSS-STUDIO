@@ -495,7 +495,7 @@ const GIMAKHIN = pending('gimakhin-dojeon', '기막힌 도전', '한울초 한�
   ],
 })
 // 한 줄 소개(첫 화면 제목 아래)·공개·장르·러닝타임. 장르와 러닝타임이 있으면 소개 페이지에 공개·장르·러닝타임 줄이 나온다
-Object.assign(NE_BEONJJAE, { summary: '학교에 나타난 신입 귀신, 이름을 불러 주면 친구가 될 수 있을까' })
+Object.assign(NE_BEONJJAE, { summary: '학교에 나타난 신입 귀신, 이름을 불러 주면 친구가 될 수 있을까', release: '2026년 12월 18일 상영 (제3회 HHSS 연합영화제)', genre: '학교 판타지 · 우정', runtime: '21분 49초' })
 Object.assign(DANJAM, { summary: '가난한 아진 앞에 나타난 의문의 소년, 오래전 누군가 지키려 했던 것은', release: '2026년 12월 18일 상영 (제3회 HHSS 연합영화제)', genre: '역사 판타지 · 드라마', runtime: '25분 46초' })
 Object.assign(GYEONGCHIP, { summary: '아무 이유 없이 해친 작은 생명, 그 무심함이 되돌아온다', release: '2026년 12월 18일 상영 (제3회 HHSS 연합영화제)', genre: '학교 공포', runtime: '6분 56초' })
 Object.assign(AEMAE, { release: '2026년 12월 18일 상영 (제3회 HHSS 연합영화제)', runtime: '7분 48초' })
@@ -542,7 +542,7 @@ export const festival = {
     { title: 'AI 재판 TAG 배틀', role: '개막작 · 초청작', team: '신흥초 SCENE흥스틸러', poster: poster('ai-jaepan-tag-battle', 'AI 재판 TAG 배틀', 900 / 1265),
       watchUrl: 'https://youtu.be/LfrCFXWLtBE', page: AI_TAG },
     { slug: 'take-your-mark', title: 'TAKE YOUR MARK', role: '메인작', team: '천안시 체육회 수영단 · 2025 내포스튜디오', poster: poster('take-your-mark', 'TAKE YOUR MARK') },
-    { title: '네 번째 사과', role: '메인작', team: '용봉초 Ready, Action!', poster: poster('ne-beonjjae-sagwa-final', '네 번째 사과'), page: NE_BEONJJAE },
+    { title: '네 번째 사과', role: '메인작', team: '용봉초 Ready, Action!', poster: poster('ne-beonjjae-sagwa-final', '네 번째 사과'), watchUrl: 'https://youtu.be/3y8s4-L8BQc', page: NE_BEONJJAE },
     { title: '단잠', role: '메인작', team: '한울초 한울빛', poster: poster('danjam', '단잠'), watchUrl: 'https://youtu.be/xOkB540GopY', page: DANJAM },
     { title: '경칩', role: '초청작', team: '쌍용중 필름온', poster: poster('gyeongchip', '경칩'), watchUrl: 'https://youtu.be/A55hhkXFiJk', page: GYEONGCHIP },
     { title: '애매', role: '초청작', team: '덕산고 휴넥트', poster: poster('aemae', '애매', CROP), watchUrl: 'https://youtu.be/Ud2XI6fShdQ', page: AEMAE },
