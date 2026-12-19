@@ -70,10 +70,10 @@ export function Festival() {
                   {f.to ? <Link to={f.to} className="fest-film__link" viewTransition>{inner}</Link> : <div className="fest-film__link">{inner}</div>}
                   {(f.to || f.watchUrl) && (
                     <p className="fest-film__actions">
-                      {f.to && <Link to={f.to} className="btn" viewTransition>작품 소개 →</Link>}
-                      {f.watchUrl && (f.watchHere
-                        ? <Link to={`${f.to}#watch`} className="btn" viewTransition>▶ 영화 보기</Link>
-                        : <a href={f.watchUrl} className="btn" target="_blank" rel="noopener noreferrer">영화 보기 ↗</a>)}
+                      {/* 단추 하나: 소개 페이지로 (영상은 소개 페이지 안 기획 의도 다음에 있음 — 소개부터 보고 영화로 가게) */}
+                      {f.to
+                        ? <Link to={f.to} className="btn" viewTransition>{f.watchUrl ? '소개 & 영화 보기 →' : '작품 소개 →'}</Link>
+                        : <a href={f.watchUrl} className="btn" target="_blank" rel="noopener noreferrer">영화 보기 ↗</a>}
                     </p>
                   )}
                 </li>
