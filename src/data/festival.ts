@@ -471,7 +471,7 @@ const GYEONGCHIP = pending('gyeongchip', '경칩', '쌍용중 필름온', '제3�
 })
 const AEMAE = pending('aemae', '애매', '덕산고 휴넥트', '제3회 HHSS 연합영화제 초청작',
   film('aemae', 'cover.jpg', 1620, 1080, '카페 유리창 앞 계단에 대본을 들고 나란히 앉아 웃는 세 학생, 유리창 위에 커다란 제목 글씨 〈애매〉'))
-const GIMAKHIN = pending('gimakhin-dojeon', '기막힌 도전', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('gimakhin-dojeon', '기막힌 도전'), [
+const GIMAKHIN = pending('gimakhin-dojeon', '기막힌 도전', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', film('gimakhin-dojeon', 'headline.jpg', 1315, 540, '노을 진 저녁, 철조망 너머 아파트 숲을 향해 손을 뻗은 두 아이의 뒷모습'), [
   {
     type: 'behind',
     label: 'Behind the Frame · 프레임 뒤에서',
