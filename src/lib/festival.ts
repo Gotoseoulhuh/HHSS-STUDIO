@@ -149,3 +149,14 @@ export function getFestivalFilmPage(slug: string) {
   const linked = [...films.slice(i + 1), ...films.slice(0, i)].find((e) => e.to)
   return { work, film: films[i], next: linked }
 }
+
+/**
+ * HHSS 작품(/works/slug)이 영화제 상영작이면 상영 순서에서 그다음 작품(소개가 있는 것)을 돌려준다.
+ * 마지막 작품(폐막작)이면 처음(개막작)으로 돌아간다. 상영작이 아니면 null
+ */
+export function nextFestivalFilmForWork(slug: string) {
+  const films = listFestivalFilms()
+  const i = films.findIndex((f) => f.to === `/works/${slug}`)
+  if (i < 0) return null
+  return [...films.slice(i + 1), ...films.slice(0, i)].find((e) => e.to) ?? null
+}

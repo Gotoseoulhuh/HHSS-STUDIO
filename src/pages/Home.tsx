@@ -32,10 +32,13 @@ export function Home() {
             <strong>{settings.heroEmphasis}</strong>
           </p>
           <div className="home-hero__actions hero-line" style={{ ['--i' as string]: 3 }}>
-            {/* 영화제 시즌에만 보이는 단추 */}
+            {/* 영화제 시즌에만 보이는 단추: 'HHSS 작품 보기'와 헷갈리지 않게 한 줄을 따로 차지하고 색도 다르게 */}
             {isFestivalSeason() && (
-              <Link to="/festival" className="pill pill--solid" viewTransition>{festival.name} <span aria-hidden="true">→</span></Link>
+              <Link to="/festival" className="pill pill--fest" viewTransition>
+                <span className="pill--fest__tag">온라인 상영 중</span>{festival.name} <span aria-hidden="true">→</span>
+              </Link>
             )}
+            {isFestivalSeason() && <span className="home-hero__break" aria-hidden="true" />}
             <Link to="/works" className="pill pill--solid" viewTransition>작품 보기 <span aria-hidden="true">→</span></Link>
             {SHOW.photography && <Link to="/photography" className="pill pill--solid" viewTransition>촬영 기록 <span aria-hidden="true">→</span></Link>}
             <Link to="/about" className="pill" viewTransition>소개 <span aria-hidden="true">→</span></Link>

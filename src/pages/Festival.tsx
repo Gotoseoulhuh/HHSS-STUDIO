@@ -22,7 +22,7 @@ export function Festival() {
     ...(pi > 0 && festival.intermission ? [{ id: `toc-break-${pi}`, label: festival.intermission, kind: 'note' as const }] : []),
     { id: `toc-part-${pi}`, label: p.label, kind: 'part' as const },
     ...(p.opening ? [{ id: `toc-open-${pi}`, label: p.opening, kind: 'note' as const }] : []),
-    ...p.films.map((f) => ({ id: filmId(f.no), label: f.title, no: pad2(f.no) })),
+    ...p.films.map((f) => ({ id: filmId(f.no), label: f.title, no: pad2(f.no), to: f.to })),
   ])
 
   return (

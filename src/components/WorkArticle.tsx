@@ -56,7 +56,7 @@ export function WorkArticle({ work, back, next, after, kicker, showMeta = true }
     <article className={credits ? 'has-credits-roll' : undefined}>
       {credits && <CreditsRoll block={credits} />}
       {/* 첫 화면: 대표 이미지 위에 제목 */}
-      <header className="work-hero">
+      <header className="work-hero" style={{ ['--hero-r' as string]: String(work.cover.ratio) }}>
         <MediaFrame media={work.cover} className="work-hero__media hero-zoom" eager />
         <div className="work-hero__text container">
           <Link to={back.to} className="page-head__index" viewTransition>← {back.label}</Link>

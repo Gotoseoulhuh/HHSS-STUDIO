@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 
 /**
  * 목차 한 줄.
  * - 기본(item): 누르면 id로 이동하고, 읽은 만큼 선이 차오른다. 번호는 item끼리 01부터 매기며 no로 바꿀 수 있다.
  * - part: '1부' 같은 묶음 제목 / note: '무대 인사' 같은 구분 줄. 둘 다 누를 수 없고, 다음 item에 닿으면 선이 채워진다.
  */
-export interface TocItem { id: string; label: string; no?: string; kind?: 'item' | 'part' | 'note' }
+/** to: 있으면 누를 때 그 페이지로 간다(영화제 상영 순서 → 작품 소개). 없으면 id 위치로 스크롤 */
+export interface TocItem { id: string; label: string; no?: string; kind?: 'item' | 'part' | 'note'; to?: string }
 
 /**
  * 오른쪽 세로 목차 + 읽은 만큼 채워지는 선.
@@ -82,10 +84,17 @@ export function ConceptToc({ items, label = '이 글의 목차' }: { items: TocI
             n += 1
             return (
               <li key={it.id} data-state="todo">
-                <a href={`#${it.id}`} onClick={(e) => { e.preventDefault(); go(it.id) }}>
-                  <span className="ctoc__no">{it.no ?? String(n).padStart(2, '0')}</span>
-                  <span className="ctoc__label">{it.label}</span>
-                </a>
+                {it.to ? (
+                  <Link to={it.to} viewTransition>
+                    <span className="ctoc__no">{it.no ?? String(n).padStart(2, '0')}</span>
+                    <span className="ctoc__label">{it.label}</span>
+                  </Link>
+                ) : (
+                  <a href={`#${it.id}`} onClick={(e) => { e.preventDefault(); go(it.id) }}>
+                    <span className="ctoc__no">{it.no ?? String(n).padStart(2, '0')}</span>
+                    <span className="ctoc__label">{it.label}</span>
+                  </a>
+                )}
               </li>
             )
           })}

@@ -148,6 +148,12 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 .work-hero__text { position: absolute; left: 0; right: 0; bottom: clamp(24px, 5vw, 64px); display: grid; gap: 12px; }
 .work-hero__title { font-size: var(--fs-hero); line-height: 1.05; }
 .work-hero__title .hero-line { display: block; }
+/* 휴대폰(세로 화면): 가로 사진이 양옆으로 잘리지 않게 사진 비율 그대로 다 보이고, 제목·설명은 사진 아래에 */
+@media (max-width: 760px) and (orientation: portrait) {
+  .work-hero__media { height: auto; min-height: 0; aspect-ratio: var(--hero-r) !important; }
+  .work-hero__media::after { background: linear-gradient(to top, var(--bg) 0%, rgb(11 16 14 / 0) 30%); }
+  .work-hero__text { position: static; padding-top: 18px; }
+}
 .work-meta { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px 32px; padding: 32px 0 8px; border-bottom: 1px solid var(--line); }
 .work-meta > div { display: grid; gap: 4px; }
 .work-meta dt { font-size: .9375rem; color: var(--text); letter-spacing: .02em; }
@@ -400,6 +406,16 @@ body { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
 .home-hero__lead { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.15rem, .9rem + 1.3vw, 2rem); line-height: 1.5; color: var(--text); }
 .home-hero__lead strong { color: var(--title); font-weight: 700; }
 .home-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+/* 영화제 단추: 따뜻한 금빛, 한 줄을 따로 차지 (아래 '작품 보기' 파란 단추와 구분) */
+.pill--fest {
+  justify-content: center; height: auto; min-height: 56px; padding: 10px 22px; flex-wrap: wrap; row-gap: 2px;
+  background: linear-gradient(135deg, #F6CF86, #E9A54E); border-color: #F6CF86; color: #1B1206; font-weight: 700;
+  box-shadow: 0 0 0 1px rgb(246 207 134 / .25), 0 6px 26px rgb(233 165 78 / .28);
+}
+.home-hero__actions .pill--fest, .home-hero__actions .pill--fest:hover { color: #1B1206; }
+.pill--fest:hover { border-color: #FFE2A8; filter: brightness(1.06); }
+.home-hero__break { flex-basis: 100%; height: 0; } /* 영화제 단추 뒤에서 줄 바꿈 */
+.pill--fest__tag { padding: 2px 10px; border-radius: 999px; background: rgb(27 18 6 / .82); color: #F6CF86; font-size: .8125rem; font-weight: 600; }
 .home-hero__scroll { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); letter-spacing: .3em; padding: 8px; }
 .home-hero__scroll:hover { color: var(--title); }
 @media (max-height: 620px) { .home-hero__scroll { display: none; } }

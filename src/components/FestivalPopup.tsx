@@ -153,7 +153,7 @@ export function FestivalPopup() {
           <span className="fest-pop__label">{festival.nameEn}</span>
           <h2 id="fest-pop-title" className="fest-pop__title">{festival.name}</h2>
           <p className="fest-pop__when">
-            {festivalDateLine()}
+            <span className="fest-pop__date">{festivalDateLine()}</span>
             {festival.venue && <><br />{festival.venue}</>}
           </p>
           {festival.slogan && <p className="fest-pop__slogan">{festival.slogan} {festival.sloganKo}</p>}
