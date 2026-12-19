@@ -17,6 +17,8 @@ interface Props {
   kicker?: string
   /** 공개·장르·러닝타임·크레딧 줄을 보일지 (영화제 작품은 크레딧을 오른쪽 엔딩 크레딧으로 보여 주므로 감춤) */
   showMeta?: boolean
+  /** 정보 줄에 크레딧 칸을 넣을지 (영화제 작품은 오른쪽 엔딩 크레딧이 따로 있어 뺀다) */
+  metaCredits?: boolean
 }
 
 const goWatch = () => {
@@ -28,14 +30,14 @@ const goWatch = () => {
  * 작품 소개 한 편: 대표 이미지 위 제목 → 공개·장르·러닝타임·크레딧 → 블록들 → 다음 작품.
  * HHSS 작품(/works/:slug)과 영화제 상영작(/festival/:slug)이 같은 틀을 쓴다.
  */
-export function WorkArticle({ work, back, next, after, kicker, showMeta = true }: Props) {
+export function WorkArticle({ work, back, next, after, kicker, showMeta = true, metaCredits = true }: Props) {
   const { hash } = useLocation()
   // 입력한 항목만 표시
   const meta: [string, string | undefined][] = [
     ['공개', work.release],
     ['장르', work.genre],
     ['러닝타임', work.runtime],
-    ['크레딧', work.credits.join(' · ')],
+    ['크레딧', metaCredits ? work.credits.join(' · ') : undefined],
   ]
 
   // 크레딧 블록이 있으면 넓은 화면에서 오른쪽 엔딩 크레딧으로 (아래 블록은 좁은 화면에서만)

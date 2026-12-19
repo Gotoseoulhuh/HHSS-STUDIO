@@ -94,7 +94,9 @@ const AI_TAG: FestivalFilmPage = {
   titleLines: ['AI 재판', 'TAG 배틀'],
   workType: '학생단편영화',
   year: 2026,
-  release: '제3회 HHSS 연합영화제 개막작',
+  release: '2026년 12월 18일 상영 (제3회 HHSS 연합영화제)',
+  genre: '근미래 SF · 학교 드라마',
+  runtime: '15분 45초',
   credits: ['제작 신흥초 영화동아리 SCENE흥스틸러', '지도교사 이상환'],
   blocks: [
     {
@@ -492,6 +494,12 @@ const GIMAKHIN = pending('gimakhin-dojeon', '기막힌 도전', '한울초 한�
     },
   ],
 })
+// 한 줄 소개(첫 화면 제목 아래)·공개·장르·러닝타임. 장르와 러닝타임이 있으면 소개 페이지에 공개·장르·러닝타임 줄이 나온다
+Object.assign(NE_BEONJJAE, { summary: '학교에 나타난 신입 귀신, 이름을 불러 주면 친구가 될 수 있을까' })
+Object.assign(DANJAM, { summary: '가난한 아진 앞에 나타난 의문의 소년, 오래전 누군가 지키려 했던 것은', release: '2026년 12월 18일 상영 (제3회 HHSS 연합영화제)', genre: '역사 판타지 · 드라마', runtime: '25분 46초' })
+Object.assign(GYEONGCHIP, { summary: '아무 이유 없이 해친 작은 생명, 그 무심함이 되돌아온다' })
+Object.assign(GIMAKHIN, { summary: '1등이 아니면 안 되는 정열이에게, “지금 네 기가 막혀 있어”', release: '2026년 12월 18일 상영 (제3회 HHSS 연합영화제)', genre: '학교 코미디 · 성장 드라마', runtime: '17분 3초' })
+
 
 export const festival = {
   name: '제3회 HHSS 연합영화제',

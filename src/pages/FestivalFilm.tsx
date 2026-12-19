@@ -15,7 +15,8 @@ export function FestivalFilm() {
       work={work}
       back={{ to: '/festival', label: '영화제' }}
       kicker={film.role}
-      showMeta={false}
+      showMeta={!!(work.genre || work.runtime)}
+      metaCredits={false}
       next={next?.to && next.key !== film.key ? { to: next.to, title: next.title, summary: [next.role, next.team].filter(Boolean).join(' · '), label: '다음 상영작' } : undefined}
     />
   )
