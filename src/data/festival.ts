@@ -221,8 +221,6 @@ const pending = (slug: string, title: string, team: string, release: string, cov
     },
   ],
 })
-const posterCover = (dir: string, title: string) => film(dir, 'cover.jpg', 1920, 800, `〈${title}〉 포스터`)
-
 const N = 'ne-beonjjae-sagwa'
 const NE_BEONJJAE = pending(N, '네 번째 사과', '용봉초 Ready, Action!', '제3회 HHSS 연합영화제 메인작', film(N, 'headline-still.jpg', 1920, 1080, '책상 위에 한 입씩 베어 문 사과 네 개와 낡은 「신입 귀신 안내서 · 용봉초등학교」 책자'), [
   {
@@ -302,7 +300,7 @@ const NE_BEONJJAE = pending(N, '네 번째 사과', '용봉초 Ready, Action!', 
     },
   ],
 })
-const DANJAM = pending('danjam', '단잠', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', posterCover('danjam', '단잠'), [
+const DANJAM = pending('danjam', '단잠', '한울초 한울빛', '제3회 HHSS 연합영화제 메인작', film('danjam', 'headline.jpg', 1904, 793, '나뭇잎 그늘 아래 눈을 감고 누워 단잠에 든 아이'), [
   {
     type: 'behind',
     label: 'Behind the Frame · 프레임 뒤에서',
