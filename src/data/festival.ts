@@ -233,7 +233,7 @@ const NE_BEONJJAE = pending(N, '네 번째 사과', '용봉초 Ready, Action!', 
         role: 'Crew · 음향 · 소품',
         intro: '화면에는 나오지 않지만, 두 달 동안 촬영 현장을 지킨 용봉초 6학년 제작진 세 친구. 연아와 은지는 음향과 소품을, 성만이는 소품을 맡았다. 세 사람이 한 장에 이어 쓴 소감이다.',
         letter: film(
-          N, 'behind-crew-letter.png', 1400, 1461,
+          N, 'behind-crew-letter-v2.png', 1400, 1464,
           '제작진 세 사람의 손글씨 소감 — (임연아) 안녕하세요. 전 4학년 때부터 영화 촬영을 해 왔지만 스텝은 처음인지라 힘들까 봐 걱정했어요(제가 한다고 했지만). 근데 막상 해 보니 허상경 선생님과 조수현 선생님께서 스텝 역할을 재밌게 했어요. 그리고 은지와 함께 스텝을 하니 오히려 노는 것 같았어요. 배우 친구들도 대본 외우랴 리액션하랴 힘들었을 텐데 잘 참여해 줘서 고마워요. 나중에 영화 상영하면 모두 뿌듯하게 봤으면 좋겠어요. 다들 영화 찍느라 고생 많았고 [네 번째 사과] 재밌게 봐 주세요! — 연아 / (김성만) 안녕하세요. 저는 스텝 중 한 명인 김성만이에요. 영화 처음에는 거의 다 실수하고 오래 걸렸지만 점점 잘해졌어요. 전에 찍었던 영화가 2개 있었는데 이번에도 잘 찍을 수 있나 했는데 원래보다 더 어려운 거 같기도 하고 똑같은 거 같기도 했어요. 그래도 처음보다는 더 잘해졌다는 걸 느꼈고 힘들지만 재밌었어요. 영화가 잘 만들어지는 거 같아서 뿌듯했어요. 그리고 영화 찍는 거 도와주신 선생님들 감사해요. 영화(네 번째 사과) 많이 봐 주세요!! / (김은지) 안녕하세요. 저는 제작진 중 한 명인 김은지입니다. 비록 화면에 안 나왔지만, 제작진으로서 허상경 선생님 옆에 붙어 선생님께 대본을 보여 드리면서 옆에서 도와드렸다. 사실 속마음은 「나도 배우를 선택하는 게 더 나았을까?」 하는 아쉬운 마음이 들기도 했다. 하지만 늘 곁에서 이끌어 주신 허상경 선생님 덕분에 끝까지 맡은 역할에 최선을 다하고 힘낼 수 있었다. 그리고! 6학년 친구들과 힘을 합쳐 만든 이 영화는 초등학교 시절의 잊지 못할 추억으로 남을 것 같아! 모두 끝까지 화이팅! 〈네 번째 사과〉 많관부 해 주세요! (처음에 배우가 어려울 것 같아서 스텝 역할을 골랐지만, 스텝 활동을 하면서 배우를 안 고른 게 후회가 됐던 적은 있었지만 그래도 우리 6학년 영화 프로젝트가 나오니 그걸 바탕으로 힘냈던 것 같아요!)',
         ),
       },
@@ -531,13 +531,13 @@ export const festival = {
   /** 상영 순서대로 */
   lineup: [
     { title: 'AI 재판 TAG 배틀', role: '개막작 · 초청작', team: '신흥초 SCENE흥스틸러', poster: poster('ai-jaepan-tag-battle', 'AI 재판 TAG 배틀', 900 / 1265),
-      page: AI_TAG },
+      watchUrl: 'https://youtu.be/LfrCFXWLtBE', page: AI_TAG },
     { slug: 'take-your-mark', title: 'TAKE YOUR MARK', role: '메인작', team: '천안시 체육회 수영단 · 2025 내포스튜디오', poster: poster('take-your-mark', 'TAKE YOUR MARK') },
     { title: '네 번째 사과', role: '메인작', team: '용봉초 Ready, Action!', poster: poster('ne-beonjjae-sagwa-final', '네 번째 사과'), page: NE_BEONJJAE },
-    { title: '단잠', role: '메인작', team: '한울초 한울빛', poster: poster('danjam', '단잠'), page: DANJAM },
+    { title: '단잠', role: '메인작', team: '한울초 한울빛', poster: poster('danjam', '단잠'), watchUrl: 'https://youtu.be/xOkB540GopY', page: DANJAM },
     { title: '경칩', role: '초청작', team: '쌍용중 필름온', poster: poster('gyeongchip', '경칩'), page: GYEONGCHIP },
     { title: '애매', role: '초청작', team: '덕산고 휴넥트', poster: poster('aemae', '애매', CROP), page: AEMAE },
-    { title: '기막힌 도전', role: '메인작', team: '한울초 한울빛', poster: poster('gimakhin-dojeon', '기막힌 도전'), page: GIMAKHIN },
+    { title: '기막힌 도전', role: '메인작', team: '한울초 한울빛', poster: poster('gimakhin-dojeon', '기막힌 도전'), watchUrl: 'https://youtu.be/9aPhuZgzW2Q', page: GIMAKHIN },
     { slug: 'keuge-sorichimyeo', title: '크게 소리치며', role: '폐막작', team: '내포초 내포스튜디오', poster: poster('keuge-sorichimyeo', '크게 소리치며') },
   ] as FestivalFilm[],
 
