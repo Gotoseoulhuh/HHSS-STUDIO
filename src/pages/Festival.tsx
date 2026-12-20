@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ConceptToc, type TocItem } from '../components/ConceptToc'
 import { Gallery } from '../components/Gallery'
@@ -32,6 +33,27 @@ function SketchWall({ photos }: { photos: MediaRef[] }) {
         </div>
       ))}
     </div>
+  )
+}
+
+/**
+ * 고마운 운영진 영상 (엔딩 크레딧). 처음엔 소리 없이 멈춰 있다가, 스크롤해서 절반 넘게 보이면 재생하고 벗어나면 멈춤.
+ * 끝까지 보면 이름이 다 나온 마지막 장면에서 멈춰 있음. '동작 줄이기' 설정이면 저절로 틀지 않음.
+ */
+function StaffReel({ media }: { media: MediaRef & { poster: string } }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (v.ended) return; v.play().catch(() => {}) } else v.pause()
+    }, { threshold: 0.5 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <video ref={ref} className="fest-staff" data-reveal controls muted playsInline preload="metadata"
+      src={asset(media.src!)} poster={asset(media.poster)} aria-label={media.alt} />
   )
 }
 
@@ -185,19 +207,6 @@ export function Festival() {
         </section>
       )}
 
-      {festival.staffThanks && (
-        <section className="container fest-section" aria-labelledby="fest-staff">
-          <hr className="rule" data-reveal />
-          <div className="section__head">
-            <h2 id="fest-staff" data-reveal>고마운 운영진</h2>
-            <span className="meta">STAFF</span>
-          </div>
-          {/* 음악이 있는 영상이라 저절로 틀지 않고, 재생 전에는 이름이 다 나온 마지막 장면을 보여 줌 */}
-          <video className="fest-staff" data-reveal controls playsInline preload="metadata"
-            src={asset(festival.staffThanks.src!)} poster={asset(festival.staffThanks.poster)} aria-label={festival.staffThanks.alt} />
-        </section>
-      )}
-
       {festival.sketch.photos.length > 0 && (
         <section className="container fest-section" aria-labelledby="fest-sketch">
           <hr className="rule" data-reveal />
@@ -206,6 +215,18 @@ export function Festival() {
             <span className="meta">{festival.sketch.by}</span>
           </div>
           <Gallery items={festival.sketch.photos} layout="pairs" />
+        </section>
+      )}
+
+      {festival.staffThanks && (
+        <section className="container fest-section" aria-labelledby="fest-staff">
+          <hr className="rule" data-reveal />
+          <div className="section__head">
+            <h2 id="fest-staff" data-reveal>고마운 운영진</h2>
+            <span className="meta">STAFF</span>
+          </div>
+          {/* 엔딩 크레딧처럼: 티저처럼 소리 없이, 스크롤해서 이 영상이 보이면 저절로 재생(소리는 조절 단추로 켤 수 있음) */}
+          <StaffReel media={festival.staffThanks} />
         </section>
       )}
 
