@@ -610,6 +610,11 @@ export const festival = {
     { src: `${DIR}/ticket.jpg`, alt: '제3회 HHSS 연합영화제 티켓 뒷면 — 1부·2부 상영 순서와 포스터', caption: '티켓 뒷면', ratio: 1440 / 672 },
   ] as MediaRef[],
 
+  /** 고마운 운영진: '현장 스케치' 바로 위에 나오는 짧은 감사 영상 (음악 있음 → 저절로 재생하지 않음). 비우면 나오지 않는다. 바꿀 때는 파일 이름도 바꾸기 */
+  staffThanks: {
+    src: `${DIR}/staff-thanks.mp4`, poster: `${DIR}/staff-thanks-poster.jpg`, ratio: 16 / 9,
+    alt: '2026 HHSS 연합영화제 운영진 STAFF — 김강민 김서준 김유찬 백서아 정은정 박이든 박서음 박준우 박라오 염민성 이지윤 조은서 박찬우. 좋은 영화제가 될 수 있게 1주일간 준비한 학생들에게 박수 한 번 부탁드립니다.',
+  } as (MediaRef & { poster: string }) | null,
   /** 현장 스케치: 머리 뒤에 두 줄로 옆으로 흐르고(작은 그림 NN-s.jpg), 맨 아래 사진첩에 크게 나온다. 찍은 순서대로 */
   sketch: {
     by: '사진 · 이상환 선생님 (신흥초)',

@@ -148,3 +148,6 @@ a.fest-film__link:hover .fest-film__poster img { transform: scale(1.03); }
     -webkit-mask-composite: source-in; mask-composite: intersect;
   }
 }
+
+/* 고마운 운영진 영상 */
+.fest-staff { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--line); background: #05080c; }

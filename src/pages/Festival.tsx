@@ -185,6 +185,19 @@ export function Festival() {
         </section>
       )}
 
+      {festival.staffThanks && (
+        <section className="container fest-section" aria-labelledby="fest-staff">
+          <hr className="rule" data-reveal />
+          <div className="section__head">
+            <h2 id="fest-staff" data-reveal>고마운 운영진</h2>
+            <span className="meta">STAFF</span>
+          </div>
+          {/* 음악이 있는 영상이라 저절로 틀지 않고, 재생 전에는 이름이 다 나온 마지막 장면을 보여 줌 */}
+          <video className="fest-staff" data-reveal controls playsInline preload="metadata"
+            src={asset(festival.staffThanks.src!)} poster={asset(festival.staffThanks.poster)} aria-label={festival.staffThanks.alt} />
+        </section>
+      )}
+
       {festival.sketch.photos.length > 0 && (
         <section className="container fest-section" aria-labelledby="fest-sketch">
           <hr className="rule" data-reveal />
