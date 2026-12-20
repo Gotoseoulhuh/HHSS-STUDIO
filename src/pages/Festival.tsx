@@ -17,14 +17,14 @@ const small = (src: string) => src.replace(/\.jpg$/, '-s.jpg')
 
 /**
  * 머리 뒤에 흐릿하게 흐르는 현장 사진 두 줄 (방명록 머리의 후기 카드처럼). 꾸밈용이라 화면 낭독기에는 숨김(같은 사진이 아래 '현장 스케치'에 있음).
- * 찍은 순서대로 번갈아 두 줄에 나누고, 줄마다 두 번 이어 붙여 끊김 없이 반복. 두 줄은 서로 반대 방향으로 흐른다.
+ * 사진 한 장당 24~28초로 아주 천천히(어지럽지 않게). 찍은 순서대로 번갈아 두 줄에 나누고, 줄마다 두 번 이어 붙여 끊김 없이 반복. 두 줄은 서로 반대 방향으로 흐른다.
  */
 function SketchWall({ photos }: { photos: MediaRef[] }) {
   const rows = [photos.filter((_, i) => i % 2 === 0), photos.filter((_, i) => i % 2 === 1)]
   return (
     <div className="fest-wall" aria-hidden="true">
       {rows.map((row, r) => (
-        <div key={r} className="fest-wall__row" style={{ animationDuration: `${row.length * (9 + r * 2)}s` }}>
+        <div key={r} className="fest-wall__row" style={{ animationDuration: `${row.length * (24 + r * 4)}s` }}>
           {[0, 1].map((copy) => row.map((m, i) => (
             <img key={`${copy}-${i}`} src={asset(small(m.src!))} alt="" loading={copy ? 'lazy' : 'eager'} decoding="async"
               style={{ aspectRatio: String(m.ratio) }} />
