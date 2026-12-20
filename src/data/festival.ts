@@ -576,6 +576,9 @@ Object.assign(AEMAE, { release: '2026년 12월 18일 상영 (제3회 HHSS 연합
 Object.assign(GIMAKHIN, { summary: '1등이 아니면 안 되는 정열이에게, “지금 네 기가 막혀 있어”', release: '2026년 12월 18일 상영 (제3회 HHSS 연합영화제)', genre: '학교 코미디 · 성장 드라마', runtime: '17분 3초' })
 
 
+// 현장 스케치 사진 (assets/festival/3rd/sketch/01.jpg …, 작은 그림은 01-s.jpg)
+const sketchPhoto = (n: number, alt: string, ratio: number): MediaRef => ({ src: `${DIR}/sketch/${String(n).padStart(2, '0')}.jpg`, alt, ratio })
+
 export const festival = {
   name: '제3회 HHSS 연합영화제',
   nameEn: '3rd HHSS FILM FESTIVAL',
@@ -606,6 +609,33 @@ export const festival = {
     { src: `${DIR}/lineup-poster.jpg`, alt: '제3회 HHSS 연합영화제 상영작 포스터 — 상영작 여덟 편과 일정·장소', caption: '상영작 포스터', ratio: 1019 / 1440 },
     { src: `${DIR}/ticket.jpg`, alt: '제3회 HHSS 연합영화제 티켓 뒷면 — 1부·2부 상영 순서와 포스터', caption: '티켓 뒷면', ratio: 1440 / 672 },
   ] as MediaRef[],
+
+  /** 현장 스케치: 머리 뒤에 두 줄로 옆으로 흐르고(작은 그림 NN-s.jpg), 맨 아래 사진첩에 크게 나온다. 찍은 순서대로 */
+  sketch: {
+    by: '사진 · 이상환 선생님 (신흥초)',
+    photos: [
+    sketchPhoto(1, '티켓 배부처 탁자 위에 펼쳐 둔 이름 적힌 티켓들과 상영작 리플릿', 3 / 2),
+    sketchPhoto(2, '관객 이름과 좌석 번호를 손글씨로 적어 둔 티켓들', 3 / 2),
+    sketchPhoto(3, '상영관 앞 탁자에 줄지어 놓인 팝콘 컵', 2 / 3),
+    sketchPhoto(4, 'STAFF 조끼를 입은 학생 스태프가 영화제 포토월 앞에 선 뒷모습', 3 / 2),
+    sketchPhoto(5, 'STAFF 조끼를 입은 학생 스태프가 포토월 쪽을 가리키는 뒷모습', 2 / 3),
+    sketchPhoto(6, '학교별 티켓 배부처에 앉아 관객을 맞이하는 학생 스태프들', 3 / 2),
+    sketchPhoto(7, '천안쌍용중학교·용봉초등학교 티켓 배부처에 앉은 학생 스태프들', 3 / 2),
+    sketchPhoto(8, '신흥초등학교 티켓 배부처에서 관객에게 안내하는 학생 스태프', 2 / 3),
+    sketchPhoto(9, '한복을 입은 학생 스태프가 상영작 리플릿을 펼쳐 보는 모습', 2 / 3),
+    sketchPhoto(10, '한울초등학교 티켓 배부처에서 한복을 입고 브이를 하는 학생', 3 / 2),
+    sketchPhoto(11, '티켓을 받으러 온 관객들로 붐비는 로비', 3 / 2),
+    sketchPhoto(12, '팝콘과 음료 옆에 펼쳐 둔 상영작 리플릿과 티켓', 2 / 3),
+    sketchPhoto(13, '의자 위에 놓인 TAKE YOUR MARK 포스터', 3 / 2),
+    sketchPhoto(14, '관객이 펼쳐 든 상영작 리플릿', 3 / 2),
+    sketchPhoto(15, '팝콘을 든 손 아래로 펼쳐진 상영작 리플릿과 티켓', 3 / 2),
+    sketchPhoto(16, '상영관 스크린에 뜬 제3회 HHSS 연합영화제 첫 화면', 2 / 3),
+    sketchPhoto(17, '상영 시작을 기다리는 관객들로 찬 상영관', 3 / 2),
+    sketchPhoto(18, '스크린 앞에서 마이크를 들고 무대 인사를 하는 모습', 2 / 3),
+    sketchPhoto(19, '마이크를 두 손으로 잡고 인사말을 하는 모습', 3 / 2),
+    sketchPhoto(20, '상영을 마치고 포토월 앞에서 꽃다발을 들고 찍은 단체 사진', 3 / 2),
+    ] as MediaRef[],
+  },
 
   /** 이벤트창·메뉴·홈 단추가 나타나는 기간 (한국 시간). 영화제 페이지 주소(/festival)는 기간과 상관없이 늘 열린다 */
   seasonFrom: '2026-12-11T00:00:00+09:00',

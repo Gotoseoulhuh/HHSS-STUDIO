@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { ConceptToc, type TocItem } from '../components/ConceptToc'
+import { Gallery } from '../components/Gallery'
 import { MediaFrame } from '../components/MediaFrame'
 import { festival } from '../data/festival'
+import type { MediaRef } from '../data/types'
 import { pad2 } from '../lib/format'
 import { asset } from '../lib/url'
 import { festivalDateLine, festivalPhase, formatFestivalDay, listFestivalFilms, listFestivalParts} from '../lib/festival'
@@ -9,6 +11,29 @@ import { festivalDateLine, festivalPhase, formatFestivalDay, listFestivalFilms, 
 const filmId = (no: number) => `film-${pad2(no)}`
 
 const PHASE_LABEL = { before: '상영 예정', during: '지금 상영 중', after: '상영 종료' } as const
+
+/** 작은 그림 경로: 01.jpg → 01-s.jpg */
+const small = (src: string) => src.replace(/\.jpg$/, '-s.jpg')
+
+/**
+ * 머리 뒤에 흐릿하게 흐르는 현장 사진 두 줄 (방명록 머리의 후기 카드처럼). 꾸밈용이라 화면 낭독기에는 숨김(같은 사진이 아래 '현장 스케치'에 있음).
+ * 찍은 순서대로 번갈아 두 줄에 나누고, 줄마다 두 번 이어 붙여 끊김 없이 반복. 두 줄은 서로 반대 방향으로 흐른다.
+ */
+function SketchWall({ photos }: { photos: MediaRef[] }) {
+  const rows = [photos.filter((_, i) => i % 2 === 0), photos.filter((_, i) => i % 2 === 1)]
+  return (
+    <div className="fest-wall" aria-hidden="true">
+      {rows.map((row, r) => (
+        <div key={r} className="fest-wall__row" style={{ animationDuration: `${row.length * (9 + r * 2)}s` }}>
+          {[0, 1].map((copy) => row.map((m, i) => (
+            <img key={`${copy}-${i}`} src={asset(small(m.src!))} alt="" loading={copy ? 'lazy' : 'eager'} decoding="async"
+              style={{ aspectRatio: String(m.ratio) }} />
+          )))}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 /** 영화제 페이지: QR로 바로 들어오는 곳. 일정·상영작·상영 순서·포스터 */
 export function Festival() {
@@ -29,6 +54,7 @@ export function Festival() {
     <div className="fest-page">
       {toc.length > 0 && <ConceptToc items={toc} label="상영 순서" />}
       <header className="page-head container fest-head">
+        {festival.sketch.photos.length > 0 && <SketchWall photos={festival.sketch.photos} />}
         {festival.banner?.src && (
           <div className="fest-banner" data-reveal>
             <MediaFrame media={festival.banner} eager />
@@ -156,6 +182,17 @@ export function Festival() {
               </figure>
             ))}
           </div>
+        </section>
+      )}
+
+      {festival.sketch.photos.length > 0 && (
+        <section className="container fest-section" aria-labelledby="fest-sketch">
+          <hr className="rule" data-reveal />
+          <div className="section__head">
+            <h2 id="fest-sketch" data-reveal>현장 스케치</h2>
+            <span className="meta">{festival.sketch.by}</span>
+          </div>
+          <Gallery items={festival.sketch.photos} layout="pairs" />
         </section>
       )}
 
